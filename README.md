@@ -9,16 +9,20 @@ engineer. It is inspired by Lauren Tan's
 
 ## Skills
 
-jstack has three skills, each invoked explicitly:
+jstack has six skills, each invoked explicitly:
 
 - `advance-change`: implement a change against its requirements and product direction.
 - `advance-change-pr`: apply `advance-change` to a pull request and its review discussion.
-- `review-change`: review a pull request, branch, or commit without changing it.
+- `review-change`: review a pull request, branch, or commit without changing it, rating each finding by its evidence.
+- `challenge-change`: have independent reviewers try to break a change, keeping only findings a run proves.
+- `explain-change`: explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
+- `capture-lessons`: turn corrections from a session into proposed skill edits or checks, applied only with approval.
 
 ## Safeguards
 
-Every skill follows these rules, because the engineer is accountable for what
-merges and should be able to explain it without the agent:
+The skills follow these rules where they apply, because the engineer is
+accountable for what merges and should be able to explain it without the
+agent:
 
 - Ask for the engineer's approach before design work.
 - Report judgment calls the agent made without asking, and the parts of the
@@ -26,6 +30,7 @@ merges and should be able to explain it without the agent:
 - Surface work that is superseded or conflicts with product direction instead
   of finishing it.
 - Report possible overengineering.
+- Say whether each claim or finding was proven by a run or rests on reading.
 - Never commit, push, post comments, or change other remote state without
   explicit permission.
 
@@ -52,8 +57,9 @@ Link each skill to its checkout:
 
 ```bash
 mkdir -p ~/.claude/skills
-for skill in <path-to-jstack>/*/; do
-  ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
+for skill_file in <path-to-jstack>/*/SKILL.md; do
+  skill="${skill_file%/SKILL.md}"
+  ln -sfn "$skill" ~/.claude/skills/"$(basename "$skill")"
 done
 ```
 
@@ -71,4 +77,5 @@ alongside jstack and keep skill names unique across both.
 ## Contribute
 
 [AGENTS.md](AGENTS.md) covers skill naming and the rules for maintaining
-jstack.
+jstack. Run `scripts/check-skills.sh` before committing to check frontmatter,
+names, invocation settings, and README listings.

@@ -12,6 +12,9 @@ silently skip its guidance; report the problem.
 
 ## Establish The PR
 
+Confirm the PR and its head before editing, so changes land on the right
+branch without disturbing other work:
+
 - Accept a PR number or URL, or a branch name that identifies the PR. Confirm
   the repository and exact head branch. If the branch maps to multiple PRs or
   no PR can be identified, ask which PR to use.
@@ -24,6 +27,9 @@ silently skip its guidance; report the problem.
   how to proceed instead of changing branches or files.
 
 ## Interpret PR Feedback And Context
+
+Read the discussion and related work as evidence, and bound the
+investigation to what connects to this PR:
 
 - Read the PR's review threads and general conversation. Include every reply
   in relevant threads, check whether each thread is unresolved, resolved, or

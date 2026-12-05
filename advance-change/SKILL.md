@@ -7,12 +7,15 @@ description: Advance a concrete implementation change toward its intended produc
 # Advance A Change
 
 Use this skill when the user asks to move a specific implementation change
-toward its intended product outcome. The change may be represented by a branch,
-pull request, ticket, or other source of feedback. Keep the focus on the
-product change, not on completing an artifact or satisfying comments for their
-own sake. Use a source-specific extension when one applies.
+toward its intended product outcome. A branch, pull request, ticket, or other
+source of feedback may represent the change. Keep the focus on the product
+change, not on completing an artifact or satisfying comments for their own
+sake. Use a source-specific extension when one applies.
 
 ## Establish The Change
+
+Confirm what the change is for and that it is still wanted before doing work
+that depends on it:
 
 - Identify the implementation change, repository, intended outcome, and
   authoritative task sources. If the target or source is ambiguous or missing,
@@ -35,6 +38,9 @@ own sake. Use a source-specific extension when one applies.
   raise material differences before implementing.
 
 ## Decide And Implement
+
+Implement only what the authoritative inputs support, and leave decisions
+that belong to the engineer with them:
 
 - Group requests by underlying change. Identify what is already handled,
   superseded, optional, conflicting, or blocked, and which actions are
@@ -73,7 +79,9 @@ own sake. Use a source-specific extension when one applies.
 Summarize whether continuing appears to improve the product based on
 established inputs, what changed, and any uncertainty. Report user decisions
 needed, work already addressed or not actionable, possible overengineering
-noticed, and focused validation performed. Omit the overengineering item only
+noticed, and focused validation performed. For each claim that the change
+works, say whether a run showed it or it rests on reading the code, because
+the engineer should know what is proven. Omit the overengineering item only
 when none was noticed. Keep source comments distinct from requirements and
 implementation choices.
 
@@ -87,3 +95,12 @@ The engineer remains accountable for the change, so also report:
   suggest that the summary substitutes for reading them.
 
 Skills that extend this one must include these items in their reports.
+
+These skills require explicit invocation, so suggest one when it applies.
+Do not run it yourself.
+
+- `explain-change` when the engineer did not supply the approach or the
+  reasoning is hard to follow.
+- `review-change` or `challenge-change` before merging a high-risk change.
+- `capture-lessons` when the user corrected the agent in a way likely to
+  recur.

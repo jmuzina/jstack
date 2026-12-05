@@ -6,6 +6,8 @@ supporting files unless the user asks to change them.
 
 ## Establish Scope
 
+Understand the skills and their surroundings before changing anything:
+
 - Identify the requested operation, skill names, and whether the skills are
   personal, project-specific, plugin-provided, or in a registered custom
   directory. Ask when the intended scope or behavior is unclear.
@@ -17,6 +19,8 @@ supporting files unless the user asks to change them.
   supports an undocumented feature.
 
 ## Make Changes
+
+These rules keep skills consistent, safe to share, and owned by the engineer:
 
 - Name every skill maintained in this repository with an imperative verb
   followed by its primary object; append domain or workflow qualifiers after
@@ -38,7 +42,10 @@ supporting files unless the user asks to change them.
   must leave product, design, and approval decisions with the engineer: ask
   for their approach before design work, report judgment calls made without
   asking, and identify what they should read personally. Do not weaken these
-  safeguards without the user's explicit request.
+  safeguards without the user's explicit request. When a skill makes
+  findings or claims that a change works, it states whether a run proved
+  them, and it suggests related skills the engineer could invoke instead of
+  running them itself.
 - Keep every skill organization-neutral. Do not reference a specific
   organization's products, tools, repositories, or paths. Those belong in a
   separate extension repository that builds on jstack skills by name, so
@@ -51,10 +58,15 @@ supporting files unless the user asks to change them.
 
 ## Verify and Report
 
-- Check frontmatter, paths, references, and the behavior requested. Use
-  the runtime's documented skill-discovery mechanism when applicable; report
-  name collisions, stale catalogs, or other limitations. Do not claim that a
-  skill was behaviorally tested if only discovery or static checks were done.
+Check the result and report what was and was not verified:
+
+- Check frontmatter, paths, references, and the behavior requested. Run
+  `scripts/check-skills.sh`, which tests the rules above that can be checked
+  mechanically; when a new rule can be checked that way, add it to the script
+  rather than relying on prose. Use the runtime's documented skill-discovery
+  mechanism when applicable; report name collisions, stale catalogs, or other
+  limitations. Do not claim that a skill was behaviorally tested if only
+  discovery or static checks were done.
 - Summarize the changes, where the skills live, invocation behavior, validation,
   and any remaining action such as refreshing the runtime's skill catalog or
   committing changes.
