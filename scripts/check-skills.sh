@@ -7,7 +7,11 @@
 # an extension builds on.
 set -euo pipefail
 
-root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+# Resolve symlinks, so the scripts beside this one are found when it is run
+# through a link.
+script_dir="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+script_root="$(dirname "$script_dir")"
+root="${1:-$script_root}"
 skill_roots=("$root" "${@:2}")
 status=0
 count=0
@@ -16,6 +20,13 @@ fail() {
   echo "$1: $2" >&2
   status=1
 }
+
+# A mistyped skill root would hold no skills, so the checks that use its
+# skills would pass without checking anything.
+for skill_root in "${skill_roots[@]}"; do
+  [[ -d "$skill_root" ]] || fail "$skill_root" "skill root is not a directory"
+done
+[[ $status -eq 0 ]] || exit $status
 
 frontmatter_value() {
   # Print the value of a key from the frontmatter block at the top of a file,
@@ -73,27 +84,6 @@ is_branch_reference() {
   ' "$1"
 }
 
-is_unlinked_reference() {
-  # Succeed when a backticked mention of the skill on the line is not the text
-  # of a Markdown link, such as [`name`](path) or [`name`][label].
-  awk -v target="$2" -v ref="$3" '
-    NR == target {
-      token = "`" ref "`"
-      from = 1
-      while ((pos = index(substr($0, from), token))) {
-        start = from + pos - 1
-        after = substr($0, start + length(token), 2)
-        if (start == 1 || substr($0, start - 1, 1) != "[" ||
-            (after != "](" && after != "]["))
-          found = 1
-        from = start + length(token)
-      }
-      exit
-    }
-    END { exit !found }
-  ' "$1"
-}
-
 for dir in "$root"/*/; do
   name="$(basename "$dir")"
   [[ "$name" == scripts || "$name" == plugin ]] && continue
@@ -107,47 +97,30 @@ for dir in "$root"/*/; do
   [[ "$(frontmatter_value "$skill" name)" == "$name" ]] || fail "$name" "frontmatter name does not match the directory"
   [[ -n "$(frontmatter_value "$skill" description)" ]] || fail "$name" "frontmatter description is missing"
   [[ "$(frontmatter_value "$skill" disable-model-invocation)" == "true" ]] || fail "$name" "disable-model-invocation is not true"
-  grep -q "\`$name\`" "$root/README.md" || fail "$name" "not listed in README.md"
 done
 
 # Every backticked kebab-case name in a skill, the README, or CONTRIBUTING.md
-# must be a skill, and the README and CONTRIBUTING.md must link each one.
+# must be a skill.
 for file in "$root"/*/SKILL.md "$root/README.md" "$root/CONTRIBUTING.md"; do
   [[ -f "$file" ]] || continue
   while IFS=: read -r line ref; do
     ref="${ref//\`/}"
-    if skill_exists "$ref"; then
-      # Readers of the documentation should reach each skill it mentions.
-      if [[ "$file" != */SKILL.md ]] && is_unlinked_reference "$file" "$line" "$ref"; then
-        fail "${file#"$root"/}:$line" "mentions skill \`$ref\` without linking to it"
-      fi
-    else
-      is_branch_reference "$file" "$line" "$ref" ||
-        fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
-    fi
+    skill_exists "$ref" || is_branch_reference "$file" "$line" "$ref" ||
+      fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
   done < <(grep -onE '`[a-z0-9]+(-[a-z0-9]+)+`' "$file" || true)
 done
 
-# The README and CONTRIBUTING.md must link each skill's generated copy, because
-# a source skill's include comments leave its shared sections empty. A missing
-# generated copy means the skills were not built.
-for file in "$root/README.md" "$root/CONTRIBUTING.md"; do
-  [[ -f "$file" ]] || continue
-  while IFS=: read -r line target; do
-    target="${target##*[(: ]}"
-    target="${target#./}"
-    ref="${target%/SKILL.md}"
-    ref="${ref##*/}"
-    if [[ "$target" != "plugin/skills/$ref/SKILL.md" ]]; then
-      fail "${file#"$root"/}:$line" "links source skill \`$ref\`; link plugin/skills/$ref/SKILL.md"
-    elif [[ ! -f "$root/$target" ]]; then
-      fail "${file#"$root"/}:$line" "links $target, which does not exist; run the build"
-    fi
-  done < <(grep -onE '(\]\(|\]: )(\./)?(plugin/skills/)?[a-z0-9]+(-[a-z0-9]+)+/SKILL\.md' "$file" || true)
-done
+# The README must link every skill, and the README and CONTRIBUTING.md must
+# link each skill they mention to its generated file: by relative path for
+# this repository's skills, and by URL for skills from the other skill roots. The script parses Markdown,
+# so uv installs its dependencies.
+if command -v uv >/dev/null; then
+  uv run --quiet --script "$script_dir/check-doc-links.py" "$root" "${@:2}" || status=1
+else
+  fail "check-skills.sh" "uv is required to check documentation links; see CONTRIBUTING.md"
+fi
 
-script_root="$(cd "$(dirname "$0")/.." && pwd)"
-if [[ "$(cd "$root" && pwd)" == "$script_root" ]]; then
+if [[ "$(cd "$root" && pwd -P)" == "$script_root" ]]; then
   if ! python3 "$script_root/scripts/build-skills.py" --check; then
     status=1
   fi
