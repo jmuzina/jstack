@@ -12,12 +12,12 @@ ideas from Lauren Tan's
 
 jstack has six skills, each invoked explicitly:
 
-- `advance-change`: implement a change against its requirements and product direction.
-- `advance-change-pr`: apply `advance-change` to a pull request and its review discussion.
-- `review-change`: review a pull request, branch, or commit without changing it, rating each finding by its evidence.
-- `challenge-change`: give a change to reviewers who lack the author's context, and report a failure only when a reproduction demonstrates it.
-- `explain-change`: explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
-- `capture-lessons`: turn corrections from a session into proposed skill edits or checks, applied only with approval.
+- [`advance-change`](advance-change/SKILL.md): implement a change against its requirements and product direction.
+- [`advance-change-pr`](advance-change-pr/SKILL.md): apply [`advance-change`](advance-change/SKILL.md) to a pull request and its review discussion.
+- [`review-change`](review-change/SKILL.md): review a pull request, branch, or commit without changing it, rating each finding by its evidence.
+- [`challenge-change`](challenge-change/SKILL.md): give a change to reviewers who lack the author's context, and report a failure only when a reproduction demonstrates it.
+- [`explain-change`](explain-change/SKILL.md): explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
+- [`capture-lessons`](capture-lessons/SKILL.md): turn corrections from a session into proposed skill edits or checks, applied only with approval.
 
 ## Safeguards
 
@@ -74,42 +74,10 @@ If you installed the old personal-skill symlinks, remove only those links after
 confirming their targets; otherwise both copies can be discovered. Do not
 remove their target directories.
 
-## Extend
+## Extend and Contribute
 
-Put organization- or product-specific skills in a separate repository so
-jstack stays usable for any project. An extension that depends on shared rules
-must include them in its installed skill, rather than loading another skill at
-runtime. Its build must use the jstack source as the authority and fail when
-generated copies are stale. Keep skill names unique across both repositories.
-
-An extension can use the jstack builder to copy marked rules or an entire
-skill into its own generated tree:
-
-```bash
-python3 <path-to-jstack>/scripts/build-skills.py \
-  --root <path-to-extension> --dependency-root <path-to-jstack>
-python3 <path-to-jstack>/scripts/build-skills.py \
-  --root <path-to-extension> --dependency-root <path-to-jstack> --check
-```
-
-In an extension's source skill, write an include comment such as
-`<!-- include:review-change#evidence-levels -->` for a marked section, or
-`<!-- include:advance-change -->` for a whole skill. Install the generated
-extension skills alongside the generated jstack skills. Its CI must provide
-the intended jstack checkout and run the check against it; copying files
-manually would let the rules drift.
-
-## Contribute
-
-[AGENTS.md](AGENTS.md) covers skill naming and the rules for maintaining
-jstack. Edit the source skills in the top-level skill directories, then run
-`make build` to regenerate the shared runtime tree under `plugin/skills`. The `include` and `shared` comments identify rules to copy;
-do not edit the generated files directly. The builder fails on missing,
-duplicate, or cyclic includes and broken local links.
-
-Run `make test` before committing. It runs `scripts/check-skills.sh`, which
-checks generated files, frontmatter, names, invocation settings, and README
-listings, and the builder's own tests. CI runs the same target.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to extend jstack with
+organization- or product-specific skills and how to change jstack itself.
 
 ## Credits
 
@@ -120,9 +88,16 @@ correct course afterward; jstack keeps design and approval decisions with the
 engineer, because the engineer is accountable for what merges. These jstack
 skills build directly on pstack skills:
 
-- `challenge-change` builds on `interrogate`, which sets adversarial
-  reviewers on a change and keeps only what they prove.
-- `capture-lessons` builds on `reflect`, which turns session lessons into
-  skill edits, and `correct`, which prefers checks over written rules.
-- `explain-change` builds on `teach`, which explains work so a person
-  understands it.
+- [`challenge-change`](challenge-change/SKILL.md) builds on
+  [`interrogate`][interrogate], which sets adversarial reviewers on a change
+  and keeps only what they prove.
+- [`capture-lessons`](capture-lessons/SKILL.md) builds on
+  [`reflect`][reflect], which turns session lessons into skill edits, and
+  [`correct`][correct], which prefers checks over written rules.
+- [`explain-change`](explain-change/SKILL.md) builds on [`teach`][teach],
+  which explains work so a person understands it.
+
+[interrogate]: https://github.com/cursor/plugins/tree/a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e/pstack/skills/interrogate
+[reflect]: https://github.com/cursor/plugins/tree/a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e/pstack/skills/reflect
+[correct]: https://github.com/cursor/plugins/tree/a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e/pstack/skills/correct
+[teach]: https://github.com/cursor/plugins/tree/a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e/pstack/skills/teach

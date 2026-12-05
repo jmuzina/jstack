@@ -73,6 +73,27 @@ is_branch_reference() {
   ' "$1"
 }
 
+is_unlinked_reference() {
+  # Succeed when a backticked mention of the skill on the line is not the text
+  # of a Markdown link, such as [`name`](path) or [`name`][label].
+  awk -v target="$2" -v ref="$3" '
+    NR == target {
+      token = "`" ref "`"
+      from = 1
+      while ((pos = index(substr($0, from), token))) {
+        start = from + pos - 1
+        after = substr($0, start + length(token), 2)
+        if (start == 1 || substr($0, start - 1, 1) != "[" ||
+            (after != "](" && after != "]["))
+          found = 1
+        from = start + length(token)
+      }
+      exit
+    }
+    END { exit !found }
+  ' "$1"
+}
+
 for dir in "$root"/*/; do
   name="$(basename "$dir")"
   [[ "$name" == scripts || "$name" == plugin ]] && continue
@@ -89,13 +110,21 @@ for dir in "$root"/*/; do
   grep -q "\`$name\`" "$root/README.md" || fail "$name" "not listed in README.md"
 done
 
-# Every backticked kebab-case name in a skill or the README must be a skill.
-for file in "$root"/*/SKILL.md "$root/README.md"; do
+# Every backticked kebab-case name in a skill, the README, or CONTRIBUTING.md
+# must be a skill, and the README and CONTRIBUTING.md must link each one.
+for file in "$root"/*/SKILL.md "$root/README.md" "$root/CONTRIBUTING.md"; do
   [[ -f "$file" ]] || continue
   while IFS=: read -r line ref; do
     ref="${ref//\`/}"
-    skill_exists "$ref" || is_branch_reference "$file" "$line" "$ref" ||
-      fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
+    if skill_exists "$ref"; then
+      # Readers of the documentation should reach each skill it mentions.
+      if [[ "$file" != */SKILL.md ]] && is_unlinked_reference "$file" "$line" "$ref"; then
+        fail "${file#"$root"/}:$line" "mentions skill \`$ref\` without linking to it"
+      fi
+    else
+      is_branch_reference "$file" "$line" "$ref" ||
+        fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
+    fi
   done < <(grep -onE '`[a-z0-9]+(-[a-z0-9]+)+`' "$file" || true)
 done
 
