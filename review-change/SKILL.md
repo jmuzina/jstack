@@ -7,26 +7,27 @@ description: Review a pull request, branch, or commit against its task, current 
 # Review A Change
 
 Review the change as a teammate: judge whether it improves the product in line
-with its established inputs, and find the risks that matter. Apply these
-principles from the `advance-change` skill as review criteria: product fit,
-source grounding, proportionality and overengineering, and security, privacy,
-and accessibility. Do not inherit its implementation steps. Follow the
-repository's instructions and use its existing review guidance when it
-applies.
+with its established inputs, and find the risks that matter. Apply the shared
+product and risk principles below as review criteria, not implementation
+steps. Follow the repository's instructions and use its existing review
+guidance when it applies.
 
 ## Boundaries
 
+<!-- shared:boundaries -->
 Report in the conversation only. Do not modify the reviewed work, commit,
 push, post or reply to comments, submit reviews, resolve threads, or change
 other remote state. Read-only Git and GitHub operations are allowed. Do not
 switch branches or disturb the user's worktree. Skills that build on this one
 keep these boundaries.
+<!-- endshared:boundaries -->
 
 ## Establish Scope
 
 Pin down exactly what is under review and what it should achieve, so findings
 apply to the right diff and requirements:
 
+<!-- shared:scope -->
 - Accept a PR number or URL, a branch, or a commit SHA, and identify the
   repository and exact head. Use the PR base or a base the user supplies, and
   find the merge base. Do not assume the default branch is the base of a
@@ -40,6 +41,7 @@ apply to the right diff and requirements:
   summaries. Read sources in other branches or repositories when the user
   points to them. Ask for missing or inaccessible context; if it cannot be
   obtained, limit the task assessment instead of guessing.
+<!-- endshared:scope -->
 
 ## Review
 
@@ -52,15 +54,14 @@ Judge the change against its task, the product, and its risks:
   patterns to verify behavior. Apply the repository's standards and the
   idioms of its stack, and distinguish a conflict with a standard from a gap
   in it.
-- Product fit: apply the product-need check from Establish The Change in
-  `advance-change`. When evidence suggests the change is no longer needed or
-  conflicts with established direction, report it and whether the change
-  should pause or be re-scoped.
+- Product fit: apply the product-need check below. When evidence suggests the
+  change is no longer needed or conflicts with established direction, report
+  it and whether the change should pause or be re-scoped.
 - Feasibility: judge the change against the current architecture,
-  dependencies, constraints, and patterns. Separate a blocking
-  incompatibility from a trade-off, a preference, or a speculative future
-  need. When fit or feasibility depends on an unresolved decision, ask or
-  state the uncertainty instead of inventing a requirement.
+  dependencies, constraints, and patterns. Separate a blocking incompatibility
+  from a trade-off, a preference, or a speculative future need. When fit or
+  feasibility depends on an unresolved decision, ask or state the uncertainty
+  instead of inventing a requirement.
 - Risk: focus on the riskiest areas the change touches, such as data
   integrity, authorization, concurrency, failure handling, compatibility,
   migrations, and integration boundaries. Check edge cases and test gaps.
@@ -85,12 +86,15 @@ A finding is only as strong as its evidence, and the engineer needs to know
 which findings to verify before acting on them. Rate each finding with one of
 these confidence levels, which other skills use for their claims too:
 
+<!-- shared:evidence-levels -->
 - Stated: a source, comment, or summary claims it, but nothing was checked.
 - Cited: specific lines or sources show the problem.
 - Reasoned: the code path was traced, showing how the failure occurs or why
   it cannot.
 - Proven: a run, such as a reproduction script or a failing test, showed it.
+<!-- endshared:evidence-levels -->
 
+<!-- shared:evidence-validation -->
 Prove each finding that would block the change when a targeted run is cheap
 and safe. Run it in a temporary worktree with a detached checkout, or in a
 scratch directory, never against the user's worktree, shared environments, or
@@ -101,6 +105,7 @@ A targeted run is not a rerun of CI. When the repository's CI covers linting,
 formatting, building, or tests, inspect its results instead of running them
 locally. Run them locally only when CI does not cover them, its results are
 unavailable and verification is needed, or the user asks.
+<!-- endshared:evidence-validation -->
 
 ## Independence
 
@@ -113,12 +118,14 @@ an adversarial review by independent reviewers.
 
 ## Existing PR Discussion
 
+<!-- shared:pr-discussion -->
 For a PR, read every review thread and all its replies, using pagination as
 needed, and note whether each is unresolved, resolved, or outdated. Read the
 general conversation when it gives task or review context. Report anything
 that could not be retrieved. When a finding overlaps a thread, link the thread
 and say whether the review adds evidence or a distinct concern, instead of
 presenting it as new.
+<!-- endshared:pr-discussion -->
 
 ## Report
 
@@ -146,10 +153,19 @@ Then name the highest-risk areas and why they matter, meaningful strengths,
 and the validation performed and its gaps. If there are no actionable
 findings, say so without implying that unverified requirements have passed.
 
-End with the parts of the change the engineer should read personally, as
-`advance-change` describes, and a few questions they should be able to answer
-unaided before approving, such as why an approach was chosen or how a risky
-path fails. These keep the engineer's understanding, not the review summary,
-as the basis for approval. If the engineer could not answer them, suggest
-invoking `explain-change`. Skills that build on this one must include these
-items in their reports.
+<!-- shared:report-ending -->
+End with the parts of the change the engineer should read personally and a few
+questions they should be able to answer unaided before approving, such as why
+an approach was chosen or how a risky path fails. These keep the engineer's
+understanding, not the review summary, as the basis for approval. If the
+engineer could not answer them, suggest invoking `explain-change`. Skills that
+build on this one must include these items in their reports.
+<!-- endshared:report-ending -->
+
+## Shared Product And Risk Principles
+
+<!-- include:advance-change#product-need -->
+<!-- include:advance-change#proportionality -->
+<!-- include:advance-change#risk-principles -->
+<!-- include:advance-change#overengineering -->
+<!-- include:advance-change#engineer-reading -->

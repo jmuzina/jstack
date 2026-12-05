@@ -1,0 +1,14 @@
+{
+  "name": "jstack-marketplace",
+  "owner": {
+    "name": "Julie Muzina",
+    "email": "jmuzina@jmuzina.io"
+  },
+  "plugins": [
+    {
+      "name": "jstack",
+      "source": "./plugin",
+      "description": "Skills for advancing and reviewing changes."
+    }
+  ]
+}

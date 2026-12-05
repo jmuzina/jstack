@@ -1,23 +1,23 @@
 ---
 name: challenge-change
 disable-model-invocation: true
-description: Have independent reviewers try to break a pull request, branch, or commit, and report only findings a run proves. Changes nothing.
+description: Give a pull request, branch, or commit to reviewers who lack the author's context, and report a failure only when a reproduction demonstrates it. Read-only.
 ---
 
 # Challenge A Change
 
 A reviewer that shares the author's context tends to share its blind spots.
-This skill gives a change to independent reviewers whose only goal is to break
-it, and reports only what they can prove. Use it for high-risk or
-agent-written changes, in addition to `review-change` and human review, not
-instead of them.
+This skill hands a change to reviewers who lack that context and asks each to
+find a way it fails, reporting a failure only when a reproduction demonstrates
+it. Use it for high-risk or agent-written changes, in addition to
+`review-change` and human review, not instead of them.
 
 ## Establish Scope
 
 Point the challengers at the right change and the engineer's real concerns:
 
-- Identify the change, its head, and its comparison base as `review-change`
-  does. Ask when the base or scope is unclear.
+- Identify the change, its head, and its comparison base using the shared
+  scope guidance below. Ask when the base or scope is unclear.
 - Read the task sources and acceptance criteria so challengers attack the
   intended behavior, not invented requirements.
 - Ask the engineer which areas worry them most. Their concerns direct the
@@ -40,14 +40,14 @@ findings with a run:
   fresh.
 - Each reviewer must try to prove its finding with a targeted run, such as a
   reproduction script or a failing test, in its own temporary worktree or
-  scratch directory, following the Evidence section of `review-change`.
+  scratch directory, following the shared Evidence guidance below.
 - Keep a finding only if its run shows the failure. List unproven suspicions
   separately, with the run that would settle each one.
 
 ## Boundaries
 
-Report only, within the boundaries of `review-change`, and do not fix
-findings. Remove temporary worktrees and files when done.
+Report only, within the shared boundaries below, and do not fix findings.
+Remove temporary worktrees and files when done.
 
 ## Report
 
@@ -57,6 +57,21 @@ impact, and a concise recommendation, in priority order. Then list the
 unproven suspicions and the angles that found nothing. Finding nothing does not
 prove the change is correct, so say what the challenge did not cover.
 
-End with the parts of the change the engineer should read personally and the
-questions they should be able to answer before approving, as `review-change`
-requires.
+End with the shared report ending below.
+
+## Shared Scope
+
+<!-- include:review-change#scope -->
+
+## Shared Evidence
+
+<!-- include:review-change#evidence-levels -->
+<!-- include:review-change#evidence-validation -->
+
+## Shared Boundaries
+
+<!-- include:review-change#boundaries -->
+
+## Shared Report Ending
+
+<!-- include:review-change#report-ending -->

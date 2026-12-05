@@ -6,10 +6,8 @@ description: Advance a pull request's implementation based on review comments an
 
 # Advance A Change Through A PR
 
-This is the PR-specific extension of the `advance-change` skill. Read and
-follow that skill, and the parts of `review-change` cited below, in addition
-to these steps. If either is unavailable, do not silently skip its guidance;
-report the problem.
+This PR-specific workflow includes the shared change and PR discussion
+guidance below. Follow it in addition to the PR-specific steps.
 
 ## Establish The PR
 
@@ -29,24 +27,32 @@ branch without disturbing other work:
 
 ## Interpret PR Feedback And Context
 
-Read the discussion and related work as evidence, and bound the
-investigation to what connects to this PR:
+Read the discussion and related work as evidence, and bound the investigation
+to what connects to this PR:
 
-- Read the PR's discussion as the Existing PR Discussion section of
-  `review-change` describes. Group comments by underlying action, linking
-  each thread and identifying its request, question, or suggestion.
-- When applying the product-need check from Establish The Change in
-  `advance-change`, look at relevant recent changes on the PR's base or
-  upstream branches, its comments, and directly related PRs, including the
-  descriptions and discussion of PRs that reference this PR, its branch, or
-  upstream or dependent work. Unrelated upstream activity is not a reason to
-  block it.
-- Beyond the limits in `advance-change`, do not post or reply to comments,
-  resolve threads, submit a review, or change the PR's status or target.
-  Make supported changes locally on the PR head branch only.
+- Read the PR's discussion as the shared discussion guidance below describes.
+  Group comments by underlying action, linking each thread and identifying its
+  request, question, or suggestion.
+- When applying the shared product-need check, look at relevant recent changes
+  on the PR's base or upstream branches, its comments, and directly related
+  PRs, including the descriptions and discussion of PRs that reference this
+  PR, its branch, or upstream or dependent work. Unrelated upstream activity
+  is not a reason to block it.
+- Beyond the limits in the shared change guidance, do not post or reply to
+  comments, resolve threads, submit a review, or change the PR's status or
+  target. Make supported changes locally on the PR head branch only.
 
 ## Report
 
-Add to the report `advance-change` requires: the PR and its head branch, and
-for each follow-up the threads it answers and whether it was implemented,
-needs a user decision, was already addressed, or is not actionable.
+Add these items to the report that the shared change guidance requires: the PR
+and its head branch, and for each follow-up the threads it answers and whether
+it was implemented, needs a user decision, was already addressed, or is not
+actionable.
+
+## Shared PR Discussion Guidance
+
+<!-- include:review-change#pr-discussion -->
+
+## Shared Change Guidance
+
+<!-- include:advance-change -->

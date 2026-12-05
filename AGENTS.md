@@ -61,9 +61,9 @@ These rules keep skills consistent, safe to share, and owned by the engineer:
 Check the result and report what was and was not verified:
 
 - Check frontmatter, paths, references, and the behavior requested. Run
-  `scripts/check-skills.sh`, which tests the rules above that can be checked
-  mechanically; when a new rule can be checked that way, add it to the script
-  rather than relying on prose. Use the runtime's documented skill-discovery
+  `make build`, then `make test`, which runs `scripts/check-skills.sh` to test
+  the rules above that can be checked mechanically; when a new rule can be
+  checked that way, add it to the script rather than relying on prose. Use the runtime's documented skill-discovery
   mechanism when applicable; report name collisions, stale catalogs, or other
   limitations. Do not claim that a skill was behaviorally tested if only
   discovery or static checks were done.

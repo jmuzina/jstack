@@ -33,14 +33,21 @@ carry it:
   from your own inferences, and say when the reason is unknown.
 - Risk: what the change could break, how each failure would show up, and what
   evidence shows it does not. Give each piece of evidence a confidence level
-  from the Evidence section of `review-change`; an existing test is not proof
-  that it covers the risk.
+  from the Evidence levels below; an existing test is not proof that it covers
+  the risk.
 
 Keep it short enough to read in a few minutes. Point to the code instead of
 paraphrasing it line by line.
 
 ## Check Understanding
 
-Finish with the parts to read personally and the questions to answer
-unaided, as the report in `review-change` describes. Offer to discuss their
-answers. Do not grade the engineer or block their work on the answers.
+Finish with the shared report ending below. Offer to discuss their answers.
+Do not grade the engineer or block their work on the answers.
+
+## Evidence Levels
+
+<!-- include:review-change#evidence-levels -->
+
+## Shared Report Ending
+
+<!-- include:review-change#report-ending -->

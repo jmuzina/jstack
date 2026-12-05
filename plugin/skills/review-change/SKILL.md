@@ -1,0 +1,193 @@
+---
+name: review-change
+disable-model-invocation: true
+description: Review a pull request, branch, or commit against its task, current product direction, feasibility, and repository standards. Report findings locally without changing the reviewed work.
+---
+
+# Review A Change
+
+Review the change as a teammate: judge whether it improves the product in line
+with its established inputs, and find the risks that matter. Apply the shared
+product and risk principles below as review criteria, not implementation
+steps. Follow the repository's instructions and use its existing review
+guidance when it applies.
+
+## Boundaries
+
+
+Report in the conversation only. Do not modify the reviewed work, commit,
+push, post or reply to comments, submit reviews, resolve threads, or change
+other remote state. Read-only Git and GitHub operations are allowed. Do not
+switch branches or disturb the user's worktree. Skills that build on this one
+keep these boundaries.
+
+
+## Establish Scope
+
+Pin down exactly what is under review and what it should achieve, so findings
+apply to the right diff and requirements:
+
+
+- Accept a PR number or URL, a branch, or a commit SHA, and identify the
+  repository and exact head. Use the PR base or a base the user supplies, and
+  find the merge base. Do not assume the default branch is the base of a
+  stacked change. Ask when the base or scope is unclear.
+- Review the committed diff from the merge base to the head, not unrelated
+  worktree changes. Separate changes already in the base, including stacked
+  dependencies, from the changes under review. Explain any refs or files that
+  are unavailable.
+- Get the task and its acceptance criteria from the spec, ticket, linked
+  documents, or PR description, reading primary sources rather than
+  summaries. Read sources in other branches or repositories when the user
+  points to them. Ask for missing or inaccessible context; if it cannot be
+  obtained, limit the task assessment instead of guessing.
+
+
+## Review
+
+Judge the change against its task, the product, and its risks:
+
+- Task: trace each acceptance criterion through the implementation and its
+  tests, and mark it met, partly met, unmet, or unverifiable. Flag changes
+  outside the task. A test's existence does not prove the behavior works.
+- Code: read the full diff and enough surrounding code, callers, tests, and
+  patterns to verify behavior. Apply the repository's standards and the
+  idioms of its stack, and distinguish a conflict with a standard from a gap
+  in it.
+- Product fit: apply the product-need check below. When evidence suggests the
+  change is no longer needed or conflicts with established direction, report
+  it and whether the change should pause or be re-scoped.
+- Feasibility: judge the change against the current architecture,
+  dependencies, constraints, and patterns. Separate a blocking incompatibility
+  from a trade-off, a preference, or a speculative future need. When fit or
+  feasibility depends on an unresolved decision, ask or state the uncertainty
+  instead of inventing a requirement.
+- Risk: focus on the riskiest areas the change touches, such as data
+  integrity, authorization, concurrency, failure handling, compatibility,
+  migrations, and integration boundaries. Check edge cases and test gaps.
+  Separate confirmed security, privacy, and accessibility failures from gaps
+  and recommendations.
+- Departures: identify new abstractions, dependencies, patterns, or
+  behavioral contracts that depart from existing practice and may need team
+  agreement. Explain the trade-off and alternatives; a departure is not a
+  defect by itself.
+- Proportionality: do not recommend extra abstractions, dependencies,
+  configuration, or refactors the task does not require.
+- Documentation: note where the rationale for a new convention, or the
+  solution to a previously undocumented problem, should be recorded for
+  future contributors. Separate documentation gaps from decisions that still
+  need team agreement.
+- Quality: assess clarity and maintainability, and note strengths worth
+  keeping.
+
+## Evidence
+
+A finding is only as strong as its evidence, and the engineer needs to know
+which findings to verify before acting on them. Rate each finding with one of
+these confidence levels, which other skills use for their claims too:
+
+
+- Stated: a source, comment, or summary claims it, but nothing was checked.
+- Cited: specific lines or sources show the problem.
+- Reasoned: the code path was traced, showing how the failure occurs or why
+  it cannot.
+- Proven: a run, such as a reproduction script or a failing test, showed it.
+
+
+
+Prove each finding that would block the change when a targeted run is cheap
+and safe. Run it in a temporary worktree with a detached checkout, or in a
+scratch directory, never against the user's worktree, shared environments, or
+remote state, and remove it when done. When proof is not practical, keep the
+lower level and say what run would settle it.
+
+A targeted run is not a rerun of CI. When the repository's CI covers linting,
+formatting, building, or tests, inspect its results instead of running them
+locally. Run them locally only when CI does not cover them, its results are
+unavailable and verification is needed, or the user asks.
+
+
+## Independence
+
+An agent reviewing agent-written work tends to share its blind spots. If the
+change was written or advanced by an agent, including in this session or with
+the `advance-change` skill, state that in the report. Make clear that this
+review supplements a human review rather than replacing it. For high-risk or
+agent-written changes, suggest that the engineer invoke `challenge-change` for
+an adversarial review by independent reviewers.
+
+## Existing PR Discussion
+
+
+For a PR, read every review thread and all its replies, using pagination as
+needed, and note whether each is unresolved, resolved, or outdated. Read the
+general conversation when it gives task or review context. Report anything
+that could not be retrieved. When a finding overlaps a thread, link the thread
+and say whether the review adds evidence or a distinct concern, instead of
+presenting it as new.
+
+
+## Report
+
+Start with the scope: the head, base, and merge base, and the task sources.
+Then assess explicitly whether the task is satisfied and whether continuing
+appears to improve the product, with the acceptance-criterion evidence,
+product direction, feasibility, and any uncertainty.
+
+Present actionable findings in priority order. For each, give:
+
+- The file and line, and the exact expectation it fails, linked to or quoted
+  from its source: an acceptance criterion, specification, agreed decision,
+  or repository guideline.
+- The concrete scenario and its impact.
+- Whether it is an explicit requirement, an inferred invariant with its
+  reasoning, a test gap, or a recommendation. A decision the source leaves
+  open or defers is not a requirement of this change.
+- Its confidence level and, when proven, the run and its output.
+- A concise recommendation.
+
+Keep these apart from the findings: overlaps with existing discussion,
+team-level design decisions, documentation opportunities, and possible
+overengineering, which is not a defect unless it causes a concrete failure.
+Then name the highest-risk areas and why they matter, meaningful strengths,
+and the validation performed and its gaps. If there are no actionable
+findings, say so without implying that unverified requirements have passed.
+
+
+End with the parts of the change the engineer should read personally and a few
+questions they should be able to answer unaided before approving, such as why
+an approach was chosen or how a risky path fails. These keep the engineer's
+understanding, not the review summary, as the basis for approval. If the
+engineer could not answer them, suggest invoking `explain-change`. Skills that
+build on this one must include these items in their reports.
+
+
+## Shared Product And Risk Principles
+
+- Check that the change still addresses a current product need. Consider
+  relevant updates to its requirements, decisions, implementation context, and
+  directly connected feedback. If credible evidence suggests it is superseded,
+  no longer useful, or incompatible with established product direction, show
+  the evidence and ask whether to continue, pause, or re-scope before doing
+  work that depends on that decision. Do not abandon or redirect the change on
+  the user's behalf.
+- Keep supported changes limited to the requested outcome, and do not turn
+  the work into a full independent quality review. Prefer the simplest
+  implementation consistent with repository patterns. Avoid extra abstractions,
+  dependencies, configuration, generalization, or broad refactors unless
+  clearly in scope or directly necessary.
+- Consider security, privacy, and accessibility when the change affects them.
+  Use the applicable product requirements, repository standards, and user
+  context to identify relevant concerns: for privacy and security, data
+  collection, purpose, access, retention, exposure, and authorization; for
+  accessibility, keyboard use, semantics, focus, assistive-technology
+  feedback, and accessible content. Do not invent requirements for areas the
+  change does not affect; raise unresolved decisions before making dependent
+  changes.
+- Always report possible overengineering you notice in the change or its
+  directly relevant context, even when it is not a defect or blocker. Cite the
+  evidence, explain why the complexity may be unnecessary, and suggest a
+  simpler alternative when clear. Novelty alone is not overengineering.
+- The specific parts of the change the engineer should read personally
+  because they carry the most risk or the least obvious reasoning. Do not
+  suggest that the summary substitutes for reading them.

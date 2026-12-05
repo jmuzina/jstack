@@ -1,0 +1,12 @@
+name: Check skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-skills:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test

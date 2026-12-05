@@ -33,7 +33,7 @@ frontmatter_value() {
     index($0, key ":") == 1 {
       value = $0
       sub("^" key ":[[:space:]]*", "", value)
-      if (value ~ /^[>|][-+0-9]*[[:space:]]*$/) { value = ""; collecting = 1; next }
+      if (value == "" || value ~ /^[>|][-+0-9]*[[:space:]]*$/) { value = ""; collecting = 1; next }
       exit
     }
     END {
@@ -52,9 +52,30 @@ skill_exists() {
   return 1
 }
 
+is_branch_reference() {
+  awk -v target="$2" -v ref="$3" '
+    NR == target {
+      pos = index($0, "`" ref "`")
+      if (pos) {
+        following = substr($0, pos + length(ref) + 2)
+        if (following ~ /^[[:space:]]+branch([[:space:][:punct:]]|$)/)
+          found = 1
+      }
+      next
+    }
+    NR == target + 1 {
+      if (pos && following ~ /^[[:space:]]*$/ &&
+          $0 ~ /^[[:space:]]*branch([[:space:][:punct:]]|$)/)
+        found = 1
+      exit
+    }
+    END { exit !found }
+  ' "$1"
+}
+
 for dir in "$root"/*/; do
   name="$(basename "$dir")"
-  [[ "$name" == scripts ]] && continue
+  [[ "$name" == scripts || "$name" == plugin ]] && continue
   skill="$dir/SKILL.md"
   if [[ ! -f "$skill" ]]; then
     fail "$name" "missing SKILL.md"
@@ -73,9 +94,23 @@ for file in "$root"/*/SKILL.md "$root/README.md"; do
   [[ -f "$file" ]] || continue
   while IFS=: read -r line ref; do
     ref="${ref//\`/}"
-    skill_exists "$ref" || fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
+    skill_exists "$ref" || is_branch_reference "$file" "$line" "$ref" ||
+      fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
   done < <(grep -onE '`[a-z0-9]+(-[a-z0-9]+)+`' "$file" || true)
 done
+
+script_root="$(cd "$(dirname "$0")/.." && pwd)"
+if [[ "$(cd "$root" && pwd)" == "$script_root" ]]; then
+  if ! python3 "$script_root/scripts/build-skills.py" --check; then
+    status=1
+  fi
+  for skill in "$script_root"/plugin/skills/*/SKILL.md; do
+    [[ -f "$skill" ]] || continue
+    name="$(basename "$(dirname "$skill")")"
+    [[ "$(frontmatter_value "$skill" name)" == "$name" ]] || fail "$skill" "frontmatter name does not match the directory"
+    [[ "$(frontmatter_value "$skill" disable-model-invocation)" == "true" ]] || fail "$skill" "disable-model-invocation is not true"
+  done
+fi
 
 # A skill count stated in the README, such as "has six skills", must match.
 stated="$(grep -oiE 'has [a-z0-9]+ skills' "$root/README.md" | head -n 1 | awk '{print tolower($2)}' || true)"
