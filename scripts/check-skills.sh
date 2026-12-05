@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Check that every skill in a skill repository follows the AGENTS.md rules
-# that can be tested mechanically. Usage: check-skills.sh [repository-root]
+# that can be tested mechanically.
+# Usage: check-skills.sh [repository-root [other-skill-root...]]
+# Skill names that skills or the README cite in backticks must exist in the
+# repository or in one of the other skill roots, such as the jstack checkout
+# an extension builds on.
 set -euo pipefail
 
 root="${1:-$(cd "$(dirname "$0")/.." && pwd)}"
+skill_roots=("$root" "${@:2}")
 status=0
+count=0
 
 fail() {
   echo "$1: $2" >&2
@@ -12,14 +18,38 @@ fail() {
 }
 
 frontmatter_value() {
-  # Print the value of a key from the frontmatter block at the top of a file.
+  # Print the value of a key from the frontmatter block at the top of a file,
+  # joining YAML block scalars (">" or "|") and removing surrounding quotes.
   awk -v key="$2" '
-    NR == 1 && $0 != "---" { exit }
-    NR > 1 && $0 == "---" { exit }
-    NR > 1 && index($0, key ":") == 1 {
-      sub("^" key ":[[:space:]]*", ""); print; exit
+    NR == 1 { if ($0 != "---") exit; next }
+    $0 == "---" { exit }
+    collecting {
+      if ($0 ~ /^[[:space:]]*$/) next
+      if ($0 !~ /^[[:space:]]/) exit
+      sub(/^[[:space:]]+/, "")
+      value = value (value == "" ? "" : " ") $0
+      next
+    }
+    index($0, key ":") == 1 {
+      value = $0
+      sub("^" key ":[[:space:]]*", "", value)
+      if (value ~ /^[>|][-+0-9]*[[:space:]]*$/) { value = ""; collecting = 1; next }
+      exit
+    }
+    END {
+      sub(/[[:space:]]+$/, "", value)
+      if (value ~ /^".*"$/ || value ~ /^\047.*\047$/) value = substr(value, 2, length(value) - 2)
+      print value
     }
   ' "$1"
+}
+
+skill_exists() {
+  local skill_root
+  for skill_root in "${skill_roots[@]}"; do
+    [[ -f "$skill_root/$1/SKILL.md" ]] && return 0
+  done
+  return 1
 }
 
 for dir in "$root"/*/; do
@@ -30,12 +60,40 @@ for dir in "$root"/*/; do
     fail "$name" "missing SKILL.md"
     continue
   fi
+  count=$((count + 1))
   [[ "$(head -n 1 "$skill")" == "---" ]] || fail "$name" "SKILL.md does not start with frontmatter"
   [[ "$(frontmatter_value "$skill" name)" == "$name" ]] || fail "$name" "frontmatter name does not match the directory"
   [[ -n "$(frontmatter_value "$skill" description)" ]] || fail "$name" "frontmatter description is missing"
   [[ "$(frontmatter_value "$skill" disable-model-invocation)" == "true" ]] || fail "$name" "disable-model-invocation is not true"
   grep -q "\`$name\`" "$root/README.md" || fail "$name" "not listed in README.md"
 done
+
+# Every backticked kebab-case name in a skill or the README must be a skill.
+for file in "$root"/*/SKILL.md "$root/README.md"; do
+  [[ -f "$file" ]] || continue
+  while IFS=: read -r line ref; do
+    ref="${ref//\`/}"
+    skill_exists "$ref" || fail "${file#"$root"/}:$line" "references unknown skill \`$ref\`"
+  done < <(grep -onE '`[a-z0-9]+(-[a-z0-9]+)+`' "$file" || true)
+done
+
+# A skill count stated in the README, such as "has six skills", must match.
+stated="$(grep -oiE 'has [a-z0-9]+ skills' "$root/README.md" | head -n 1 | awk '{print tolower($2)}' || true)"
+if [[ -n "$stated" ]]; then
+  words=(zero one two three four five six seven eight nine ten eleven twelve
+    thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty)
+  stated_number=""
+  if [[ "$stated" =~ ^[0-9]+$ ]]; then
+    stated_number="$stated"
+  else
+    for i in "${!words[@]}"; do
+      [[ "${words[$i]}" == "$stated" ]] && stated_number="$i"
+    done
+  fi
+  if [[ "$stated_number" != "$count" ]]; then
+    fail "README.md" "says it has $stated skills, but the repository has $count"
+  fi
+fi
 
 [[ $status -eq 0 ]] && echo "All skills passed."
 exit $status

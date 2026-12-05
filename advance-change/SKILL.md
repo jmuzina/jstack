@@ -55,21 +55,23 @@ that belong to the engineer with them:
   options through the agent runtime's available interaction mechanism. Leave
   dependent work untouched while waiting; continue only independent work that
   is useful either way.
-- Keep supported changes limited to the requested outcome. Prefer the simplest
+- Keep supported changes limited to the requested outcome, and do not turn
+  the work into a full independent quality review. Prefer the simplest
   implementation consistent with repository patterns. Avoid extra abstractions,
   dependencies, configuration, generalization, or broad refactors unless
   clearly in scope or directly necessary.
 - Consider security, privacy, and accessibility when the change affects them.
   Use the applicable product requirements, repository standards, and user
-  context to identify relevant concerns, such as data collection and exposure,
-  authorization, keyboard and assistive-technology use, or accessible content.
-  Do not invent blanket requirements; raise unresolved decisions before making
-  dependent changes.
+  context to identify relevant concerns: for privacy and security, data
+  collection, purpose, access, retention, exposure, and authorization; for
+  accessibility, keyboard use, semantics, focus, assistive-technology
+  feedback, and accessible content. Do not invent requirements for areas the
+  change does not affect; raise unresolved decisions before making dependent
+  changes.
 - Always report possible overengineering you notice in the change or its
   directly relevant context, even when it is not a defect or blocker. Cite the
   evidence, explain why the complexity may be unnecessary, and suggest a
-  simpler alternative when clear. Do not turn this into a full independent
-  quality review.
+  simpler alternative when clear. Novelty alone is not overengineering.
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
@@ -79,8 +81,8 @@ that belong to the engineer with them:
 Summarize whether continuing appears to improve the product based on
 established inputs, what changed, and any uncertainty. Report user decisions
 needed, work already addressed or not actionable, possible overengineering
-noticed, and focused validation performed. For each claim that the change
-works, say whether a run showed it or it rests on reading the code, because
+noticed, and focused validation performed. Give each claim that the change
+works a confidence level from the Evidence section of `review-change`, because
 the engineer should know what is proven. Omit the overengineering item only
 when none was noticed. Keep source comments distinct from requirements and
 implementation choices.
@@ -96,8 +98,8 @@ The engineer remains accountable for the change, so also report:
 
 Skills that extend this one must include these items in their reports.
 
-These skills require explicit invocation, so suggest one when it applies.
-Do not run it yourself.
+Suggest these skills when they apply. They require explicit invocation, so
+do not run them yourself:
 
 - `explain-change` when the engineer did not supply the approach or the
   reasoning is hard to follow.

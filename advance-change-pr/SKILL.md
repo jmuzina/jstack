@@ -7,8 +7,9 @@ description: Advance a pull request's implementation based on review comments an
 # Advance A Change Through A PR
 
 This is the PR-specific extension of the `advance-change` skill. Read and
-follow that skill in addition to the steps below. If it is unavailable, do not
-silently skip its guidance; report the problem.
+follow that skill, and the parts of `review-change` cited below, in addition
+to these steps. If either is unavailable, do not silently skip its guidance;
+report the problem.
 
 ## Establish The PR
 
@@ -31,31 +32,21 @@ branch without disturbing other work:
 Read the discussion and related work as evidence, and bound the
 investigation to what connects to this PR:
 
-- Read the PR's review threads and general conversation. Include every reply
-  in relevant threads, check whether each thread is unresolved, resolved, or
-  outdated, and use pagination as needed. Group comments by underlying
-  action, linking each thread and identifying its request, question, or
-  suggestion. If discussion or status cannot be retrieved, state that
-  limitation.
-- Compare the PR's purpose and approach with relevant recent changes on its
-  base or upstream branches, comments in the PR, and directly related PRs.
-  Inspect related PR descriptions and discussions when they reference this
-  PR, its branch, or upstream/dependent work. Check whether newer work or clear
-  product direction has superseded the PR, made its approach untenable, or
-  changed the need it addresses. Keep this investigation limited to evidence
-  connected to the PR; unrelated upstream activity is not a reason to block it.
-- If credible evidence materially calls the PR's value, approach, or continued
-  relevance into question, surface it and ask the user whether the PR should
-  move forward before implementing dependent changes. Do not silently abandon,
-  retarget, or change the PR's status.
-- Do not post or reply to comments, resolve threads, submit a review, commit,
-  or push. Make supported code changes locally on the PR head branch only.
-- Do not perform a full independent quality review. Keep investigation and
-  implementation bounded to the requested change and relevant evidence.
+- Read the PR's discussion as the Existing PR Discussion section of
+  `review-change` describes. Group comments by underlying action, linking
+  each thread and identifying its request, question, or suggestion.
+- When applying the product-need check from Establish The Change in
+  `advance-change`, look at relevant recent changes on the PR's base or
+  upstream branches, its comments, and directly related PRs, including the
+  descriptions and discussion of PRs that reference this PR, its branch, or
+  upstream or dependent work. Unrelated upstream activity is not a reason to
+  block it.
+- Beyond the limits in `advance-change`, do not post or reply to comments,
+  resolve threads, submit a review, or change the PR's status or target.
+  Make supported changes locally on the PR head branch only.
 
 ## Report
 
-Include the PR and branch, relevant task sources, and whether the available
-evidence supports continuing. Report clear follow-ups implemented with their
-thread context, user decisions needed, items already addressed or not
-actionable, possible overengineering noticed, and focused validation results.
+Add to the report `advance-change` requires: the PR and its head branch, and
+for each follow-up the threads it answers and whether it was implemented,
+needs a user decision, was already addressed, or is not actionable.

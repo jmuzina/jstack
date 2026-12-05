@@ -40,16 +40,14 @@ findings with a run:
   fresh.
 - Each reviewer must try to prove its finding with a targeted run, such as a
   reproduction script or a failing test, in its own temporary worktree or
-  scratch directory. Never run against the user's worktree, shared
-  environments, or remote state.
+  scratch directory, following the Evidence section of `review-change`.
 - Keep a finding only if its run shows the failure. List unproven suspicions
   separately, with the run that would settle each one.
 
 ## Boundaries
 
-Report only. Do not fix findings, edit the reviewed work, commit, push, post
-comments, or change remote state. Remove temporary worktrees and files when
-done.
+Report only, within the boundaries of `review-change`, and do not fix
+findings. Remove temporary worktrees and files when done.
 
 ## Report
 

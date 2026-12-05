@@ -32,16 +32,15 @@ carry it:
   and the constraints that forced choices. Separate reasons found in sources
   from your own inferences, and say when the reason is unknown.
 - Risk: what the change could break, how each failure would show up, and what
-  evidence shows it does not. Say whether each piece of evidence was proven
-  by a run or rests on reading, since an existing test is not proof that it
-  covers the risk.
+  evidence shows it does not. Give each piece of evidence a confidence level
+  from the Evidence section of `review-change`; an existing test is not proof
+  that it covers the risk.
 
 Keep it short enough to read in a few minutes. Point to the code instead of
 paraphrasing it line by line.
 
 ## Check Understanding
 
-Finish with the parts of the change the engineer should read personally and
-a few questions they should be able to answer unaided, such as why an
-approach was chosen or how a risky path fails. Offer to discuss their
+Finish with the parts to read personally and the questions to answer
+unaided, as the report in `review-change` describes. Offer to discuss their
 answers. Do not grade the engineer or block their work on the answers.
