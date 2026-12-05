@@ -10,14 +10,16 @@ ideas from Lauren Tan's
 
 ## Skills
 
-jstack has six skills, each invoked explicitly:
+jstack has six skills, each invoked explicitly. Each link opens the generated
+skill, which contains the shared rules it runs with; edit its source instead,
+as [CONTRIBUTING.md](CONTRIBUTING.md) describes.
 
-- [`advance-change`](advance-change/SKILL.md): implement a change against its requirements and product direction.
-- [`advance-change-pr`](advance-change-pr/SKILL.md): apply [`advance-change`](advance-change/SKILL.md) to a pull request and its review discussion.
-- [`review-change`](review-change/SKILL.md): review a pull request, branch, or commit without changing it, rating each finding by its evidence.
-- [`challenge-change`](challenge-change/SKILL.md): give a change to reviewers who lack the author's context, and report a failure only when a reproduction demonstrates it.
-- [`explain-change`](explain-change/SKILL.md): explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
-- [`capture-lessons`](capture-lessons/SKILL.md): turn corrections from a session into proposed skill edits or checks, applied only with approval.
+- [`advance-change`](plugin/skills/advance-change/SKILL.md): implement a change against its requirements and product direction.
+- [`advance-change-pr`](plugin/skills/advance-change-pr/SKILL.md): apply [`advance-change`](plugin/skills/advance-change/SKILL.md) to a pull request and its review discussion.
+- [`review-change`](plugin/skills/review-change/SKILL.md): review a pull request, branch, or commit without changing it, rating each finding by its evidence.
+- [`challenge-change`](plugin/skills/challenge-change/SKILL.md): give a change to reviewers who lack the author's context, and report a failure only when a reproduction demonstrates it.
+- [`explain-change`](plugin/skills/explain-change/SKILL.md): explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
+- [`capture-lessons`](plugin/skills/capture-lessons/SKILL.md): turn corrections from a session into proposed skill edits or checks, applied only with approval.
 
 ## Safeguards
 
@@ -88,13 +90,13 @@ correct course afterward; jstack keeps design and approval decisions with the
 engineer, because the engineer is accountable for what merges. These jstack
 skills build directly on pstack skills:
 
-- [`challenge-change`](challenge-change/SKILL.md) builds on
+- [`challenge-change`](plugin/skills/challenge-change/SKILL.md) builds on
   [`interrogate`][interrogate], which sets adversarial reviewers on a change
   and keeps only what they prove.
-- [`capture-lessons`](capture-lessons/SKILL.md) builds on
+- [`capture-lessons`](plugin/skills/capture-lessons/SKILL.md) builds on
   [`reflect`][reflect], which turns session lessons into skill edits, and
   [`correct`][correct], which prefers checks over written rules.
-- [`explain-change`](explain-change/SKILL.md) builds on [`teach`][teach],
+- [`explain-change`](plugin/skills/explain-change/SKILL.md) builds on [`teach`][teach],
   which explains work so a person understands it.
 
 [interrogate]: https://github.com/cursor/plugins/tree/a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e/pstack/skills/interrogate

@@ -128,6 +128,24 @@ for file in "$root"/*/SKILL.md "$root/README.md" "$root/CONTRIBUTING.md"; do
   done < <(grep -onE '`[a-z0-9]+(-[a-z0-9]+)+`' "$file" || true)
 done
 
+# The README and CONTRIBUTING.md must link each skill's generated copy, because
+# a source skill's include comments leave its shared sections empty. A missing
+# generated copy means the skills were not built.
+for file in "$root/README.md" "$root/CONTRIBUTING.md"; do
+  [[ -f "$file" ]] || continue
+  while IFS=: read -r line target; do
+    target="${target##*[(: ]}"
+    target="${target#./}"
+    ref="${target%/SKILL.md}"
+    ref="${ref##*/}"
+    if [[ "$target" != "plugin/skills/$ref/SKILL.md" ]]; then
+      fail "${file#"$root"/}:$line" "links source skill \`$ref\`; link plugin/skills/$ref/SKILL.md"
+    elif [[ ! -f "$root/$target" ]]; then
+      fail "${file#"$root"/}:$line" "links $target, which does not exist; run the build"
+    fi
+  done < <(grep -onE '(\]\(|\]: )(\./)?(plugin/skills/)?[a-z0-9]+(-[a-z0-9]+)+/SKILL\.md' "$file" || true)
+done
+
 script_root="$(cd "$(dirname "$0")/.." && pwd)"
 if [[ "$(cd "$root" && pwd)" == "$script_root" ]]; then
   if ! python3 "$script_root/scripts/build-skills.py" --check; then

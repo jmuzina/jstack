@@ -23,9 +23,11 @@ python3 <path-to-jstack>/scripts/build-skills.py \
 
 In an extension's source skill, write an include comment such as
 `<!-- include:review-change#evidence-levels -->` to copy a marked section of
-[`review-change`](review-change/SKILL.md), or
+[`review-change`](plugin/skills/review-change/SKILL.md), or
 `<!-- include:advance-change -->` to copy all of
-[`advance-change`](advance-change/SKILL.md). Install the generated
+[`advance-change`](plugin/skills/advance-change/SKILL.md). Section names come
+from the `shared` comments in the source skill, such as
+`review-change/SKILL.md`. Install the generated
 extension skills alongside the generated jstack skills. Its CI must provide
 the intended jstack checkout and run the check against it; copying files
 manually would let the rules drift.
@@ -38,6 +40,10 @@ jstack. Edit the source skills in the top-level skill directories, then run
 `include` and `shared` comments identify rules to copy; do not edit the
 generated files directly. The builder fails on missing, duplicate, or cyclic
 includes and broken local links.
+
+The README and this guide link each skill's generated file, so readers see
+the complete skill an agent runs. A source skill's `include` comments leave
+its shared sections empty.
 
 Run `make test` before committing. It runs `scripts/check-skills.sh`, which
 checks generated files, frontmatter, names, invocation settings, and README
