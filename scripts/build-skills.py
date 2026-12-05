@@ -27,11 +27,7 @@ class BuildError(Exception):
 
 
 def sources(root):
-    return {
-        path.parent.name: path
-        for path in sorted(root.glob("*/SKILL.md"))
-        if path.parent.name != "plugin"
-    }
+    return {path.parent.name: path for path in sorted((root / "src").glob("*/SKILL.md"))}
 
 
 def read_source(path):
@@ -113,12 +109,12 @@ def build(root=None, dependency_roots=()):
     root = root or ROOT
     own_paths = sources(root)
     if not own_paths:
-        raise BuildError(f"{root}: no skill sources found")
+        raise BuildError(f"{root / 'src'}: no skill sources found")
     paths = own_paths.copy()
     for dependency_root in dependency_roots:
         dependency_paths = sources(dependency_root)
         if not dependency_paths:
-            raise BuildError(f"{dependency_root}: no dependency skills found")
+            raise BuildError(f"{dependency_root / 'src'}: no dependency skills found")
         collisions = paths.keys() & dependency_paths.keys()
         if collisions:
             raise BuildError("duplicate skill names: " + ", ".join(sorted(collisions)))
@@ -198,10 +194,10 @@ def check_links(files, output=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if generated skills are stale")
-    parser.add_argument("--root", type=Path, default=ROOT, help="repository containing the skill sources")
+    parser.add_argument("--root", type=Path, default=ROOT, help="repository whose src directory holds the skill sources")
     parser.add_argument(
         "--dependency-root", type=Path, action="append", default=[],
-        help="repository containing shared skill sources; may be supplied more than once",
+        help="repository whose src directory holds shared skill sources; may be supplied more than once",
     )
     parser.add_argument("--output", type=Path, help="generated skills directory (default: ROOT/plugin/skills)")
     args = parser.parse_args()

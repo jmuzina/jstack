@@ -21,10 +21,15 @@ fail() {
   status=1
 }
 
-# A mistyped skill root would hold no skills, so the checks that use its
-# skills would pass without checking anything.
+# A mistyped skill root, or one without a src directory, would hold no
+# skills, so the checks that use its skills would pass without checking
+# anything.
 for skill_root in "${skill_roots[@]}"; do
-  [[ -d "$skill_root" ]] || fail "$skill_root" "skill root is not a directory"
+  if [[ ! -d "$skill_root" ]]; then
+    fail "$skill_root" "skill root is not a directory"
+  elif [[ ! -d "$skill_root/src" ]]; then
+    fail "$skill_root" "skill root has no src directory"
+  fi
 done
 [[ $status -eq 0 ]] || exit $status
 
@@ -58,7 +63,7 @@ frontmatter_value() {
 skill_exists() {
   local skill_root
   for skill_root in "${skill_roots[@]}"; do
-    [[ -f "$skill_root/$1/SKILL.md" ]] && return 0
+    [[ -f "$skill_root/src/$1/SKILL.md" ]] && return 0
   done
   return 1
 }
@@ -84,9 +89,9 @@ is_branch_reference() {
   ' "$1"
 }
 
-for dir in "$root"/*/; do
+for dir in "$root"/src/*/; do
+  [[ -d "$dir" ]] || continue
   name="$(basename "$dir")"
-  [[ "$name" == scripts || "$name" == plugin ]] && continue
   skill="$dir/SKILL.md"
   if [[ ! -f "$skill" ]]; then
     fail "$name" "missing SKILL.md"
@@ -101,7 +106,7 @@ done
 
 # Every backticked kebab-case name in a skill, the README, or CONTRIBUTING.md
 # must be a skill.
-for file in "$root"/*/SKILL.md "$root/README.md" "$root/CONTRIBUTING.md"; do
+for file in "$root"/src/*/SKILL.md "$root/README.md" "$root/CONTRIBUTING.md"; do
   [[ -f "$file" ]] || continue
   while IFS=: read -r line ref; do
     ref="${ref//\`/}"

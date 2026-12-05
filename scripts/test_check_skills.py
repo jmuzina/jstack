@@ -17,12 +17,12 @@ SKILL = (
 
 def write_skill(root, text=SKILL, generated=True, name="first-skill"):
     """Write a skill's source and, unless told not to, its generated copy."""
-    paths = [name] + ([f"plugin/skills/{name}"] if generated else [])
+    paths = [f"src/{name}"] + ([f"plugin/skills/{name}"] if generated else [])
     for path in paths:
         skill = root / path / "SKILL.md"
         skill.parent.mkdir(parents=True, exist_ok=True)
         skill.write_text(text)
-    return root / name / "SKILL.md"
+    return root / "src" / name / "SKILL.md"
 
 
 def check(root, *dependency_roots):
@@ -223,12 +223,12 @@ class CheckSkillsTests(unittest.TestCase):
             destinations = {
                 "built": "plugin/skills/first-skill/SKILL.md",
                 "built anchor": "./plugin/skills/first-skill/SKILL.md#intent",
-                "source": "first-skill/SKILL.md",
-                "source directory": "first-skill/",
+                "source": "src/first-skill/SKILL.md",
+                "source directory": "src/first-skill/",
                 "built directory": "plugin/skills/first-skill/",
                 "other skill": "plugin/skills/second-skill/SKILL.md",
                 "built typo": "plugin/skills/first-skil/SKILL.md",
-                "source typo": "first-skil/SKILL.md",
+                "source typo": "src/first-skil/SKILL.md",
                 "unrelated URL": "https://example.com/docs",
                 "own skill URL": "https://example.com/o/r/blob/" + "0" * 40
                 + "/plugin/skills/first-skill/SKILL.md",
@@ -317,6 +317,20 @@ class CheckSkillsTests(unittest.TestCase):
             result = check(root, root / "missing")
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("missing: skill root is not a directory", result.stderr)
+
+    def test_skill_root_without_src_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "repo"
+            write_skill(root)
+            (root / "README.md").write_text(
+                "[`first-skill`](plugin/skills/first-skill/SKILL.md)\n"
+            )
+            dependency = Path(directory) / "flat"
+            (dependency / "dep-skill").mkdir(parents=True)
+            (dependency / "dep-skill" / "SKILL.md").write_text(SKILL)
+            result = check(root, dependency)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("flat: skill root has no src directory", result.stderr)
 
 
 def readme_lines(root, lines):
@@ -454,7 +468,7 @@ class ShellCheckTests(unittest.TestCase):
                 "This repository has two skills: "
                 "[`first-skill`](plugin/skills/first-skill/SKILL.md).\n"
             )
-            (root / "empty-dir").mkdir()
+            (root / "src" / "empty-dir").mkdir()
             result = check(root)
             self.assertIn("says it has two skills, but the repository has 1", result.stderr)
             self.assertIn("empty-dir: missing SKILL.md", result.stderr)

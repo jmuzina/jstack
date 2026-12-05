@@ -12,7 +12,9 @@ runtime. Its build must use the jstack source as the authority and fail when
 generated copies are stale. Keep skill names unique across both repositories.
 
 An extension can use the jstack builder to copy marked rules or an entire
-skill into its own generated tree:
+skill into its own generated tree. The builder and the skill check read source
+skills from each repository's `src` directory, so an extension keeps its
+sources in `src/<skill>/SKILL.md`, as jstack does:
 
 ```bash
 python3 <path-to-jstack>/scripts/build-skills.py \
@@ -26,7 +28,7 @@ In an extension's source skill, write an include comment such as
 [`review-change`](plugin/skills/review-change/SKILL.md), or
 `<!-- include:advance-change -->` to copy all of
 [`advance-change`](plugin/skills/advance-change/SKILL.md). Section names come
-from the `shared` comments in the top-level source skill, such as
+from the `shared` comments in the source skill, such as
 `<!-- shared:evidence-levels -->`, which the generated file omits. Install the
 generated extension skills alongside the generated jstack skills. Its CI must
 provide the intended jstack checkout and run both the builder's check above
@@ -49,7 +51,7 @@ the extension's own skills by relative path, as jstack does.
 ## Change jstack
 
 [AGENTS.md](AGENTS.md) covers skill naming and the rules for maintaining
-jstack. Edit the source skills in the top-level skill directories, then run
+jstack. Edit the source skills under `src`, then run
 `make build` to regenerate the shared runtime tree under `plugin/skills`. The
 `include` and `shared` comments identify rules to copy; do not edit the
 generated files directly. The builder fails on missing, duplicate, or cyclic

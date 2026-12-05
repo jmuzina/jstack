@@ -17,7 +17,7 @@ repository, because it is where readers find them.
 
 A link refers to a skill when a code span in its text names one, or when its
 path has the shape of a skill path, such as plugin/skills/<name>/SKILL.md or
-<name>/SKILL.md, even if no skill has that name: a typo must fail, not pass
+src/<name>/SKILL.md, even if no skill has that name: a typo must fail, not pass
 unchecked.
 
 Code spans and code blocks render link syntax as plain text, so nothing there
@@ -56,11 +56,7 @@ PARSER = MarkdownIt("commonmark").enable("table")
 
 
 def skills(root):
-    return {
-        path.parent.name
-        for path in Path(root).glob("*/SKILL.md")
-        if path.parent.name not in ("plugin", "scripts")
-    }
+    return {path.parent.name for path in (Path(root) / "src").glob("*/SKILL.md")}
 
 
 def references(text):

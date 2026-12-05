@@ -29,7 +29,7 @@ class BuildSkillsTests(unittest.TestCase):
         self.addCleanup(self.output_patch.stop)
 
     def skill(self, name, body):
-        path = self.root / name / "SKILL.md"
+        path = self.root / "src" / name / "SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(
             f"---\nname: {name}\n---\n\n# {name}\n\n{body}\n",
@@ -127,8 +127,8 @@ class BuildSkillsTests(unittest.TestCase):
     def test_expands_external_rules_and_rejects_colliding_skill_names(self):
         dependency = self.root / "dependency"
         dependency.mkdir()
-        base = dependency / "base-skill" / "SKILL.md"
-        base.parent.mkdir()
+        base = dependency / "src" / "base-skill" / "SKILL.md"
+        base.parent.mkdir(parents=True)
         base.write_text(
             "---\nname: base-skill\n---\n\n# Base\n\n"
             "<!-- shared:evidence -->\nProven by a run.\n<!-- endshared:evidence -->\n"
