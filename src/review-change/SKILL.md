@@ -165,6 +165,7 @@ build on this one must include these items in their reports.
 ## Shared Product And Risk Principles
 
 <!-- include:advance-change#product-need -->
+<!-- include:advance-change#decision-options -->
 <!-- include:advance-change#proportionality -->
 <!-- include:advance-change#risk-principles -->
 <!-- include:advance-change#overengineering -->

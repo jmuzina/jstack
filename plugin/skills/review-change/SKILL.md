@@ -168,9 +168,28 @@ build on this one must include these items in their reports.
   relevant updates to its requirements, decisions, implementation context, and
   directly connected feedback. If credible evidence suggests it is superseded,
   no longer useful, or incompatible with established product direction, show
-  the evidence and ask whether to continue, pause, or re-scope before doing
-  work that depends on that decision. Do not abandon or redirect the change on
-  the user's behalf.
+  the evidence and present continuing, pausing, and re-scoping as options for
+  the next step before doing work that depends on that decision. Do not
+  abandon or redirect the change on the user's behalf.
+- When asking the engineer to decide, or when research or findings leave a
+  choice of how to proceed, present the viable options you found for the next
+  step, including continuing unchanged or stopping when those are viable. For
+  each, give its pros, cons, and implications for the product, the change,
+  and later work, and the assumptions it rests on, with each assumption's
+  Evidence level. Recommend one option and say why.
+- State that these are the options you found, not every possible option, and
+  name what you did not explore. Invite the engineer to challenge the
+  options, their assumptions, and the framing of the decision itself, and to
+  propose their own. Options presented as complete tend to narrow the
+  engineer's thinking to the agent's view of the problem.
+- Assess an option the engineer proposes as you assessed your own: its pros,
+  cons, implications, and assumptions, and its fit with the current product
+  need, the authoritative inputs, feasibility, and the risk principles. If it
+  conflicts with any of them, show the evidence plainly instead of deferring.
+  If it is better than your recommendation, say so. The choice stays with the
+  engineer.
+- Leave dependent work untouched while waiting; continue only independent work
+  that is useful either way.
 - Keep supported changes limited to the requested outcome, and do not turn
   the work into a full independent quality review. Prefer the simplest
   implementation consistent with repository patterns. Avoid extra abstractions,

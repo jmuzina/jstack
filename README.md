@@ -32,6 +32,9 @@ agent:
   change the engineer should read personally.
 - Surface work that is superseded or conflicts with product direction instead
   of finishing it.
+- Present options for the next step with their pros, cons, implications, and
+  assumptions; invite the engineer to challenge them or propose their own, and
+  assess those against the same criteria.
 - Report possible overengineering.
 - Say whether each claim or finding was proven by a run or rests on reading.
 - Never commit, push, post comments, or change other remote state without
