@@ -6,6 +6,11 @@ description: Advance a pull request's implementation based on review comments an
 
 # Advance A Change Through A PR
 
+Use this workflow to act on what an open pull request currently needs, based
+on its context, review comments, and requirements. It prepares local changes
+on the PR head for the engineer to iterate on; it does not push them or update
+the PR.
+
 This PR-specific workflow includes the shared change and PR discussion
 guidance below. Follow it in addition to the PR-specific steps.
 
@@ -158,6 +163,10 @@ that belong to the engineer with them:
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
+- The work is done when the changes sit in the local worktree, ready for the
+  engineer to review and iterate on. Do not suggest committing, pushing,
+  opening or updating a pull request, or replying to feedback as next steps;
+  the engineer decides when the change is ready to share.
 
 ### Report
 
@@ -168,7 +177,8 @@ noticed, and focused validation performed. Give each claim that the change
 works a confidence level from the Evidence section below, because the engineer
 should know what is proven. Omit the overengineering item only when none was
 noticed. Keep source comments distinct from requirements and implementation
-choices.
+choices. Frame next steps as iteration on the local changes, such as decisions
+to make, parts to read, or checks to run, not as sharing or publishing them.
 
 The engineer remains accountable for the change, so also report:
 

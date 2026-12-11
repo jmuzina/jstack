@@ -6,6 +6,11 @@ description: Advance a pull request's implementation based on review comments an
 
 # Advance A Change Through A PR
 
+Use this workflow to act on what an open pull request currently needs, based
+on its context, review comments, and requirements. It prepares local changes
+on the PR head for the engineer to iterate on; it does not push them or update
+the PR.
+
 This PR-specific workflow includes the shared change and PR discussion
 guidance below. Follow it in addition to the PR-specific steps.
 
