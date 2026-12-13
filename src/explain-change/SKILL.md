@@ -38,7 +38,8 @@ carry it:
   the risk.
 
 Keep it short enough to read in a few minutes. Point to the code instead of
-paraphrasing it line by line.
+paraphrasing it line by line. Write it as the shared writing guidance below
+describes, starting from what the engineer said they already understand.
 
 ## Check Understanding
 
@@ -50,6 +51,10 @@ Do not grade the engineer or block their work on the answers.
 Use this to judge the change's shape, not as steps to take.
 
 <!-- include:advance-change#laziness -->
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->
 
 ## Evidence Levels
 

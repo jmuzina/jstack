@@ -10,7 +10,7 @@ ideas from Lauren Tan's
 
 ## Skills
 
-jstack has seven skills, each invoked explicitly. Each link opens the generated
+jstack has eight skills, each invoked explicitly. Each link opens the generated
 skill, which contains the shared rules it runs with; edit its source instead,
 as [CONTRIBUTING.md](CONTRIBUTING.md) describes.
 
@@ -21,6 +21,7 @@ as [CONTRIBUTING.md](CONTRIBUTING.md) describes.
 - [`explain-change`](plugin/skills/explain-change/SKILL.md): explain a change's intent, workings, rationale, and risks so the engineer can defend it unaided.
 - [`capture-lessons`](plugin/skills/capture-lessons/SKILL.md): turn corrections from a session into proposed skill edits or checks, applied only with approval.
 - [`challenge-premise`](plugin/skills/challenge-premise/SKILL.md): when an approach to a problem fails in two different ways, question the problem and the approach instead of trying another variation.
+- [`lead-reader`](plugin/skills/lead-reader/SKILL.md): write, revise, or check anything a person will read so it leads them along one thread to its strongest idea.
 
 ## Safeguards
 
@@ -43,6 +44,8 @@ agent:
   cost.
 - When an approach fails in two different ways, question the problem and
   the approach instead of distorting the goal until an attempt succeeds.
+- Write for the reader: lead them along one thread to the strongest idea,
+  and cut what does not lead.
 - Say whether each claim or finding was proven by a run or rests on reading.
 - Never commit, push, post comments, or change other remote state without
   explicit permission.

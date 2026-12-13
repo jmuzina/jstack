@@ -125,6 +125,9 @@ that belong to the engineer with them:
   new can be the cheapest fit.
 <!-- endshared:overengineering -->
 <!-- include:challenge-premise#premise-stop -->
+- When the change includes writing for a reader, such as documentation, a
+  post, a PR description, or code and tests that others will maintain,
+  follow the shared writing guidance below.
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
@@ -144,6 +147,7 @@ should know what is proven. Omit the overengineering item only when none was
 noticed. Keep source comments distinct from requirements and implementation
 choices. Frame next steps as iteration on the local changes, such as decisions
 to make, parts to read, or checks to run, not as sharing or publishing them.
+Write the report as the shared writing guidance below describes.
 
 The engineer remains accountable for the change, so also report:
 
@@ -169,6 +173,10 @@ do not run them yourself:
   recur.
 - `challenge-premise` when an approach keeps failing and the engineer wants
   a full examination of the problem's framing and premises.
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->
 
 ## Evidence Levels
 

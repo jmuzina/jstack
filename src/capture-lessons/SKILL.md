@@ -41,6 +41,11 @@ an organization-neutral one.
 Present the lessons in three groups: proposed, with the target file and exact
 edit; rejected, with the reason; and deferred, for lessons that need more
 evidence. Mark any lesson you inferred rather than heard from the user, so
-they can judge it. Wait for the user's approval. Apply only the approved
+they can judge it. Write the proposals as the shared writing guidance
+below describes. Wait for the user's approval. Apply only the approved
 edits, then run the repository's checks for the changed files. Do not commit
 or push unless the user asks.
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->

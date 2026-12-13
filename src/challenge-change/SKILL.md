@@ -57,7 +57,8 @@ impact, and a concise recommendation, in priority order. Then list the
 unproven suspicions and the angles that found nothing. Finding nothing does not
 prove the change is correct, so say what the challenge did not cover.
 
-End with the shared report ending below.
+End with the shared report ending below. Write the report as the shared
+writing guidance below describes.
 
 ## Shared Scope
 
@@ -71,6 +72,10 @@ End with the shared report ending below.
 ## Shared Boundaries
 
 <!-- include:review-change#boundaries -->
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->
 
 ## Shared Report Ending
 

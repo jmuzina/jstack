@@ -80,6 +80,11 @@ Judge the change against its task, the product, and its risks:
   solution to a previously undocumented problem, should be recorded for
   future contributors. Separate documentation gaps from decisions that still
   need team agreement.
+- Writing: raise writing in the change only when a piece is hard to
+  follow, such as documentation, a post, a PR description, or code and tests
+  that others will maintain. Then use the writing checks below to find where
+  it loses its reader, and offer that to the writer as a suggestion that
+  would help later readers. Do not list stylistic nitpicks.
 - Quality: assess clarity and maintainability, and note strengths worth
   keeping.
 
@@ -150,11 +155,13 @@ Present actionable findings in priority order. For each, give:
 - A concise recommendation.
 
 Keep these apart from the findings: overlaps with existing discussion,
-team-level design decisions, documentation opportunities, and possible
-overengineering, which is not a defect unless it causes a concrete failure.
+team-level design decisions, documentation opportunities, writing
+suggestions, and possible overengineering, which is not a defect unless it
+causes a concrete failure.
 Then name the highest-risk areas and why they matter, meaningful strengths,
 and the validation performed and its gaps. If there are no actionable
 findings, say so without implying that unverified requirements have passed.
+Write the report as the shared writing guidance below describes.
 
 <!-- shared:report-ending -->
 End with the parts of the change the engineer should read personally and a few
@@ -173,3 +180,8 @@ build on this one must include these items in their reports.
 <!-- include:advance-change#risk-principles -->
 <!-- include:advance-change#overengineering -->
 <!-- include:advance-change#engineer-reading -->
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->
+<!-- include:lead-reader#reader-check -->

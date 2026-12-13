@@ -113,7 +113,8 @@ push, publish, or change remote state unless the engineer asks.
 ## Report
 
 Report what the attempts were assuming and what the tests showed, so the
-engineer can see why the approach changed:
+engineer can see why the approach changed. Write the report as the shared
+writing guidance below describes. Report:
 
 - The problem, how success is judged, and each earlier attempt with how it
   failed or what it cost.
@@ -135,6 +136,10 @@ not run them yourself:
 - `review-change` or `challenge-change` before merging a change that resulted.
 - `explain-change` when the reasoning behind the new approach is hard to
   follow.
+
+## Shared Writing Guidance
+
+<!-- include:lead-reader#reader-writing -->
 
 ## Shared Decision Guidance
 

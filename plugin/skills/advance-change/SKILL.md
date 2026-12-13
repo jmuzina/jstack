@@ -138,6 +138,9 @@ that belong to the engineer with them:
   ones that distorted the goal. Reframing the problem, changing the goal, or
   lowering how success is judged is the engineer's decision: present it as
   options with the evidence.
+- When the change includes writing for a reader, such as documentation, a
+  post, a PR description, or code and tests that others will maintain,
+  follow the shared writing guidance below.
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
@@ -157,6 +160,7 @@ should know what is proven. Omit the overengineering item only when none was
 noticed. Keep source comments distinct from requirements and implementation
 choices. Frame next steps as iteration on the local changes, such as decisions
 to make, parts to read, or checks to run, not as sharing or publishing them.
+Write the report as the shared writing guidance below describes.
 
 The engineer remains accountable for the change, so also report:
 
@@ -182,6 +186,47 @@ do not run them yourself:
   recur.
 - `challenge-premise` when an approach keeps failing and the engineer wants
   a full examination of the problem's framing and premises.
+
+## Shared Writing Guidance
+
+Write from the reader's side, so they can follow each step and want to:
+
+- Start from the reader's mind. At each point, ask what they know, what they
+  are wondering, and what they can take in next. Lead them on purpose, and
+  welcome them in rather than test them.
+- Keep one thread. Each sentence follows visibly from the ones before it, so
+  the reader never wonders why they are being told something.
+- Reach the strongest idea early. Order by the argument, not by when the work
+  happened or when the evidence turned up, and state the core idea as soon as
+  the reader has what they need to understand it.
+- Choose the form that carries each step best, whether a sentence, a table, a
+  code sample, a citation, or a demo, and use only that one.
+- Move detours off the thread. Setup, tool instructions, edge cases, and
+  caveats earn a place on it, or shrink to a sentence, move into a collapsed
+  section, or move into the tool itself. Cut a side finding that does not
+  serve the thread, even a true one.
+- Make the subtext intentional. Link text, headings, names, and what is shown
+  at all tell the reader what matters. Let link text name what the source is
+  to the reader, such as "as seen in Safari" with the link on "Safari", then
+  say what the source shows and why it matters here. Do not make file names,
+  paths, or internal structure the visible text unless the reader needs them.
+- Cut what does not lead: restated points, hedges that belong in a note, and
+  mechanics the reader does not need yet.
+
+When a skill, a template, or the work's form fixes what a piece must contain
+or its order, such as a report's required items, keep it and apply these
+principles within it.
+
+When the thread keeps breaking, whether you are drafting or checking, stop
+patching transitions and question the premise, as `challenge-premise`
+describes. The signals are breaks in two different places, or a fix that
+holds only by writing around the point. Go a level up: from the sentences to
+the flow and the structural argument, then to whether the evidence is strong
+enough to carry it, then to whether the piece or passage is worth writing at
+all. A thread that will not hold often means the argument is not yet sound,
+not that the prose is weak. Restructuring the argument, changing its point,
+or cutting the piece is the engineer's decision: present it as options with
+the evidence.
 
 ## Evidence Levels
 

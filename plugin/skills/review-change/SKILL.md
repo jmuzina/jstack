@@ -80,6 +80,11 @@ Judge the change against its task, the product, and its risks:
   solution to a previously undocumented problem, should be recorded for
   future contributors. Separate documentation gaps from decisions that still
   need team agreement.
+- Writing: raise writing in the change only when a piece is hard to
+  follow, such as documentation, a post, a PR description, or code and tests
+  that others will maintain. Then use the writing checks below to find where
+  it loses its reader, and offer that to the writer as a suggestion that
+  would help later readers. Do not list stylistic nitpicks.
 - Quality: assess clarity and maintainability, and note strengths worth
   keeping.
 
@@ -150,11 +155,13 @@ Present actionable findings in priority order. For each, give:
 - A concise recommendation.
 
 Keep these apart from the findings: overlaps with existing discussion,
-team-level design decisions, documentation opportunities, and possible
-overengineering, which is not a defect unless it causes a concrete failure.
+team-level design decisions, documentation opportunities, writing
+suggestions, and possible overengineering, which is not a defect unless it
+causes a concrete failure.
 Then name the highest-risk areas and why they matter, meaningful strengths,
 and the validation performed and its gaps. If there are no actionable
 findings, say so without implying that unverified requirements have passed.
+Write the report as the shared writing guidance below describes.
 
 
 End with the parts of the change the engineer should read personally and a few
@@ -236,3 +243,59 @@ build on this one must include these items in their reports.
 - The specific parts of the change the engineer should read personally
   because they carry the most risk or the least obvious reasoning. Do not
   suggest that the summary substitutes for reading them.
+
+## Shared Writing Guidance
+
+Write from the reader's side, so they can follow each step and want to:
+
+- Start from the reader's mind. At each point, ask what they know, what they
+  are wondering, and what they can take in next. Lead them on purpose, and
+  welcome them in rather than test them.
+- Keep one thread. Each sentence follows visibly from the ones before it, so
+  the reader never wonders why they are being told something.
+- Reach the strongest idea early. Order by the argument, not by when the work
+  happened or when the evidence turned up, and state the core idea as soon as
+  the reader has what they need to understand it.
+- Choose the form that carries each step best, whether a sentence, a table, a
+  code sample, a citation, or a demo, and use only that one.
+- Move detours off the thread. Setup, tool instructions, edge cases, and
+  caveats earn a place on it, or shrink to a sentence, move into a collapsed
+  section, or move into the tool itself. Cut a side finding that does not
+  serve the thread, even a true one.
+- Make the subtext intentional. Link text, headings, names, and what is shown
+  at all tell the reader what matters. Let link text name what the source is
+  to the reader, such as "as seen in Safari" with the link on "Safari", then
+  say what the source shows and why it matters here. Do not make file names,
+  paths, or internal structure the visible text unless the reader needs them.
+- Cut what does not lead: restated points, hedges that belong in a note, and
+  mechanics the reader does not need yet.
+
+When a skill, a template, or the work's form fixes what a piece must contain
+or its order, such as a report's required items, keep it and apply these
+principles within it.
+
+When the thread keeps breaking, whether you are drafting or checking, stop
+patching transitions and question the premise, as `challenge-premise`
+describes. The signals are breaks in two different places, or a fix that
+holds only by writing around the point. Go a level up: from the sentences to
+the flow and the structural argument, then to whether the evidence is strong
+enough to carry it, then to whether the piece or passage is worth writing at
+all. A thread that will not hold often means the argument is not yet sound,
+not that the prose is weak. Restructuring the argument, changing its point,
+or cutting the piece is the engineer's decision: present it as options with
+the evidence.
+Check a draft against the writing principles by reading it as its reader
+would:
+
+- Trace each paragraph to the one before it, and mark any that does not
+  follow.
+- Find where the strongest idea first appears, as a share of the length. For
+  everything before it, ask whether the reader needs it to understand that
+  idea.
+- List each detour, such as setup, tool usage, caveats, and side findings, and
+  decide whether it serves the thread or should shrink, collapse, or go.
+- Read the link texts, headings, and names alone. Check that they speak the
+  reader's concepts rather than the author's implementation details.
+- Read it once as a newcomer to the topic, and mark where they would get
+  lost, bored, or overwhelmed. This reading is your inference; a real
+  reader's reaction is stronger evidence.
