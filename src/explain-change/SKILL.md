@@ -28,8 +28,9 @@ carry it:
   out where the change does more or less than the task asks.
 - How: the path through the change for its main scenario, in the order it
   runs, and where it connects to existing code.
-- Why: why the change is shaped this way, the alternatives and why they lost,
-  and the constraints that forced choices. Separate reasons found in sources
+- Why: why the change is shaped this way, whether it is the cheapest
+  sufficient solution under the laziness protocol below, the alternatives and
+  why they lost, and the constraints that forced choices. Separate reasons found in sources
   from your own inferences, and say when the reason is unknown.
 - Risk: what the change could break, how each failure would show up, and what
   evidence shows it does not. Give each piece of evidence a confidence level
@@ -43,6 +44,12 @@ paraphrasing it line by line.
 
 Finish with the shared report ending below. Offer to discuss their answers.
 Do not grade the engineer or block their work on the answers.
+
+## Laziness Protocol
+
+Use this to judge the change's shape, not as steps to take.
+
+<!-- include:advance-change#laziness -->
 
 ## Evidence Levels
 

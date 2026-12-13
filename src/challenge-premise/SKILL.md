@@ -87,8 +87,9 @@ remote state.
 
 Classify what the tests showed, and act only on what they support:
 
-- The approach was wrong: choose an approach that addresses the cause the
-  tests exposed, in the simplest way, not the symptom.
+- The approach was wrong: choose the cheapest approach under the laziness
+  protocol below that addresses the cause the tests exposed, not the
+  symptom.
 - The measure of success was wrong: propose a corrected measure, and show it
   still rejects a result known to be wrong.
 - The measure cannot apply in some context: propose narrowing it to where it
@@ -121,8 +122,9 @@ engineer can see why the approach changed:
 - The classification, the new framing or approach, the changes made, and the
   attempts undone.
 - Decisions the engineer needs to make.
-- Judgment calls made without asking, with the reason for each. Write "none"
-  when there were none.
+- Judgment calls made without asking, including cheaper candidates the
+  laziness protocol set aside, with the reason for each. Write "none" when
+  there were none.
 <!-- include:advance-change#engineer-reading -->
 
 Suggest these skills when they apply. They require explicit invocation, so do
@@ -137,6 +139,10 @@ not run them yourself:
 ## Shared Decision Guidance
 
 <!-- include:advance-change#decision-options -->
+
+## Shared Laziness Protocol
+
+<!-- include:advance-change#laziness -->
 
 ## Evidence Levels
 

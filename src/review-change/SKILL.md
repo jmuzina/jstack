@@ -71,7 +71,10 @@ Judge the change against its task, the product, and its risks:
   behavioral contracts that depart from existing practice and may need team
   agreement. Explain the trade-off and alternatives; a departure is not a
   defect by itself.
-- Proportionality: do not recommend extra abstractions, dependencies,
+- Laziness: apply the laziness protocol below to the change and to your own
+  recommendations. Report when a cheaper sufficient solution exists, or when
+  the change rests on an assumption no one validated that a cheap check
+  could settle. Do not recommend extra abstractions, dependencies,
   configuration, or refactors the task does not require.
 - Documentation: note where the rationale for a new convention, or the
   solution to a previously undocumented problem, should be recorded for
@@ -166,7 +169,7 @@ build on this one must include these items in their reports.
 
 <!-- include:advance-change#product-need -->
 <!-- include:advance-change#decision-options -->
-<!-- include:advance-change#proportionality -->
+<!-- include:advance-change#laziness -->
 <!-- include:advance-change#risk-principles -->
 <!-- include:advance-change#overengineering -->
 <!-- include:advance-change#engineer-reading -->

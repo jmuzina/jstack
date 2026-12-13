@@ -87,8 +87,9 @@ remote state.
 
 Classify what the tests showed, and act only on what they support:
 
-- The approach was wrong: choose an approach that addresses the cause the
-  tests exposed, in the simplest way, not the symptom.
+- The approach was wrong: choose the cheapest approach under the laziness
+  protocol below that addresses the cause the tests exposed, not the
+  symptom.
 - The measure of success was wrong: propose a corrected measure, and show it
   still rejects a result known to be wrong.
 - The measure cannot apply in some context: propose narrowing it to where it
@@ -121,8 +122,9 @@ engineer can see why the approach changed:
 - The classification, the new framing or approach, the changes made, and the
   attempts undone.
 - Decisions the engineer needs to make.
-- Judgment calls made without asking, with the reason for each. Write "none"
-  when there were none.
+- Judgment calls made without asking, including cheaper candidates the
+  laziness protocol set aside, with the reason for each. Write "none" when
+  there were none.
 - The specific parts of the change the engineer should read personally
   because they carry the most risk or the least obvious reasoning. Do not
   suggest that the summary substitutes for reading them.
@@ -157,6 +159,33 @@ not run them yourself:
   engineer.
 - Leave dependent work untouched while waiting; continue only independent work
   that is useful either way.
+
+## Shared Laziness Protocol
+
+- Follow the laziness protocol: find the cheapest way to solve the stated
+  problem that fully solves it. Cheap does not mean low quality. It means
+  lowest in cost to the people who must understand, review, and maintain the
+  result: the fewest new concepts to fit into the existing system, the
+  closest fit to the product as it is, and the fewest assumptions that no one
+  has validated. A shorter solution is not cheaper if it is harder to follow.
+- Look for the cheapest candidates first: the problem may already be solved,
+  may not need solving, or may be solved by reusing or extending what the
+  system or product already has. Build something new only when those fall
+  short, and know why they do.
+- Be lazy defensively. Never make a solution cheaper by dropping a
+  requirement, security, privacy, or accessibility needs, tests the change
+  needs, or verification; that only defers the cost. Count each unvalidated
+  assumption as a cost: when a cheap check could settle it, run the check
+  instead of building around the assumption or guarding against a case that
+  may never occur.
+- Research the same way: gather only the evidence the next decision needs,
+  from the cheapest reliable source first, and stop once it settles that
+  decision. Go to primary sources when a summary would leave an assumption
+  unvalidated.
+- Limit the work to the stated problem, and do not turn it into a full
+  independent quality review. Avoid extra abstractions, dependencies,
+  configuration, generalization, or broad refactors unless clearly in scope
+  or directly necessary; each adds cost now for a need no one has validated.
 
 ## Evidence Levels
 

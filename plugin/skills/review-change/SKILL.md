@@ -71,7 +71,10 @@ Judge the change against its task, the product, and its risks:
   behavioral contracts that depart from existing practice and may need team
   agreement. Explain the trade-off and alternatives; a departure is not a
   defect by itself.
-- Proportionality: do not recommend extra abstractions, dependencies,
+- Laziness: apply the laziness protocol below to the change and to your own
+  recommendations. Report when a cheaper sufficient solution exists, or when
+  the change rests on an assumption no one validated that a cheap check
+  could settle. Do not recommend extra abstractions, dependencies,
   configuration, or refactors the task does not require.
 - Documentation: note where the rationale for a new convention, or the
   solution to a previously undocumented problem, should be recorded for
@@ -190,11 +193,30 @@ build on this one must include these items in their reports.
   engineer.
 - Leave dependent work untouched while waiting; continue only independent work
   that is useful either way.
-- Keep supported changes limited to the requested outcome, and do not turn
-  the work into a full independent quality review. Prefer the simplest
-  implementation consistent with repository patterns. Avoid extra abstractions,
-  dependencies, configuration, generalization, or broad refactors unless
-  clearly in scope or directly necessary.
+- Follow the laziness protocol: find the cheapest way to solve the stated
+  problem that fully solves it. Cheap does not mean low quality. It means
+  lowest in cost to the people who must understand, review, and maintain the
+  result: the fewest new concepts to fit into the existing system, the
+  closest fit to the product as it is, and the fewest assumptions that no one
+  has validated. A shorter solution is not cheaper if it is harder to follow.
+- Look for the cheapest candidates first: the problem may already be solved,
+  may not need solving, or may be solved by reusing or extending what the
+  system or product already has. Build something new only when those fall
+  short, and know why they do.
+- Be lazy defensively. Never make a solution cheaper by dropping a
+  requirement, security, privacy, or accessibility needs, tests the change
+  needs, or verification; that only defers the cost. Count each unvalidated
+  assumption as a cost: when a cheap check could settle it, run the check
+  instead of building around the assumption or guarding against a case that
+  may never occur.
+- Research the same way: gather only the evidence the next decision needs,
+  from the cheapest reliable source first, and stop once it settles that
+  decision. Go to primary sources when a summary would leave an assumption
+  unvalidated.
+- Limit the work to the stated problem, and do not turn it into a full
+  independent quality review. Avoid extra abstractions, dependencies,
+  configuration, generalization, or broad refactors unless clearly in scope
+  or directly necessary; each adds cost now for a need no one has validated.
 - Consider security, privacy, and accessibility when the change affects them.
   Use the applicable product requirements, repository standards, and user
   context to identify relevant concerns: for privacy and security, data
@@ -204,9 +226,13 @@ build on this one must include these items in their reports.
   change does not affect; raise unresolved decisions before making dependent
   changes.
 - Always report possible overengineering you notice in the change or its
-  directly relevant context, even when it is not a defect or blocker. Cite the
-  evidence, explain why the complexity may be unnecessary, and suggest a
-  simpler alternative when clear. Novelty alone is not overengineering.
+  directly relevant context, even when it is not a defect or blocker:
+  anything that costs more than the cheapest sufficient solution under the
+  laziness protocol. Cite the evidence, name the cost it adds, and suggest
+  the cheaper sufficient alternative when clear. Also report false economy:
+  a shortcut that looks cheap but drops a requirement or rests on an
+  unvalidated assumption. Novelty alone is not overengineering; something
+  new can be the cheapest fit.
 - The specific parts of the change the engineer should read personally
   because they carry the most risk or the least obvious reasoning. Do not
   suggest that the summary substitutes for reading them.

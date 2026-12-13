@@ -36,7 +36,11 @@ agent:
 - Present options for the next step with their pros, cons, implications, and
   assumptions; invite the engineer to challenge them or propose their own, and
   assess those against the same criteria.
-- Report possible overengineering.
+- Follow a laziness protocol: solve the stated problem in the cheapest way
+  that fully solves it, meaning the fewest new concepts, the closest fit to
+  the product, and the fewest unvalidated assumptions, never lower quality.
+  Report possible overengineering against it, and shortcuts that only defer
+  cost.
 - When an approach fails in two different ways, question the problem and
   the approach instead of distorting the goal until an attempt succeeds.
 - Say whether each claim or finding was proven by a run or rests on reading.
