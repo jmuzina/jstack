@@ -101,6 +101,7 @@ that belong to the engineer with them:
   evidence, explain why the complexity may be unnecessary, and suggest a
   simpler alternative when clear. Novelty alone is not overengineering.
 <!-- endshared:overengineering -->
+<!-- include:challenge-premise#premise-stop -->
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
@@ -142,6 +143,8 @@ do not run them yourself:
 - `review-change` or `challenge-change` before merging a high-risk change.
 - `capture-lessons` when the user corrected the agent in a way likely to
   recur.
+- `challenge-premise` when an approach keeps failing and the engineer wants
+  a full examination of the problem's framing and premises.
 
 ## Evidence Levels
 

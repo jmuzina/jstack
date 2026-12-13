@@ -160,6 +160,20 @@ that belong to the engineer with them:
   evidence, explain why the complexity may be unnecessary, and suggest a
   simpler alternative when clear. Novelty alone is not overengineering.
 
+- Stop and question the premise when an approach has failed in two different
+  ways, when an attempt succeeds only by distorting the goal, when the
+  explanation of the failure keeps changing, or when the outcome does not
+  respond to your changes. A third variation of the same approach is likely
+  to rest on the same untested assumptions.
+- Go a level up: from the attempt to the approach, from the approach to how
+  the problem is framed, and from the framing to the goal behind it. Name
+  what every attempt took for granted, look at the problem from a different
+  angle, and test the cheapest premise in a way that could come out either
+  way before trying again.
+- Undo earlier attempts that served only a premise you disproved, especially
+  ones that distorted the goal. Reframing the problem, changing the goal, or
+  lowering how success is judged is the engineer's decision: present it as
+  options with the evidence.
 - Keep implementation changes local. Do not commit, push, publish, or modify
   source records or remote state unless the user explicitly asks and the
   applicable workflow permits it.
@@ -201,6 +215,8 @@ do not run them yourself:
 - `review-change` or `challenge-change` before merging a high-risk change.
 - `capture-lessons` when the user corrected the agent in a way likely to
   recur.
+- `challenge-premise` when an approach keeps failing and the engineer wants
+  a full examination of the problem's framing and premises.
 
 ### Evidence Levels
 
