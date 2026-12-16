@@ -49,10 +49,21 @@ to what connects to this PR:
 
 ## Report
 
-Add these items to the report that the shared change guidance requires: the PR
-and its head branch, and for each follow-up the threads it answers and whether
-it was implemented, needs a user decision, was already addressed, or is not
-actionable.
+Add the PR and its head branch to the report that the shared change guidance
+requires. Report every review thread in a table, including:
+
+- A link to the thread and a short quotation of its opening words.
+- Whether and how its concern was addressed, including work already present
+  and changes made during this session. Link each fixing commit when published;
+  identify local-only commits by their hashes without inventing remote links.
+- For concerns not addressed, what remains to be done or explored, or why no
+  action is needed. Identify decisions and blockers without presenting them as
+  completed fixes.
+- Whether a reply or other action on the thread is needed. Distinguish the
+  actual state of the concern from the thread's resolved or outdated status.
+
+Report review-summary feedback separately if it has no corresponding thread,
+and say when discussion could not be retrieved completely.
 
 ## Shared PR Discussion Guidance
 
