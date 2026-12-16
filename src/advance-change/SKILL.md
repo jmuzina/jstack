@@ -128,13 +128,14 @@ that belong to the engineer with them:
 - When the change includes writing for a reader, such as documentation, a
   post, a PR description, or code and tests that others will maintain,
   follow the shared writing guidance below.
-- Keep implementation changes local. Do not commit, push, publish, or modify
-  source records or remote state unless the user explicitly asks and the
-  applicable workflow permits it.
-- The work is done when the changes sit in the local worktree, ready for the
-  engineer to review and iterate on. Do not suggest committing, pushing,
-  opening or updating a pull request, or replying to feedback as next steps;
-  the engineer decides when the change is ready to share.
+- Keep implementation changes local. Commit them when the implementation is
+  ready for engineer review; do not push, publish, or modify source records or
+  remote state unless the user explicitly asks and the applicable workflow
+  permits it.
+- The work is done when the changes are committed locally and ready for the
+  engineer to review and iterate on. Do not suggest pushing, opening or
+  updating a pull request, or replying to feedback as next steps; the engineer
+  decides when the change is ready to share.
 
 ## Report
 
